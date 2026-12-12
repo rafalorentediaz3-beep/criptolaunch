@@ -133,7 +133,7 @@ export default function HomePage() {
           <Link className="portal-menu-tile" href="/players">
             <ContactRound aria-hidden="true" /><strong>My profile {notifications > 0 && <span className="player-notification" aria-label={`${notifications} requests`}>{notifications}</span>}</strong><span>Meet players, chat and send challenges.</span><b>Open players <span aria-hidden="true">→</span></b>
           </Link>
-          <Link className="portal-menu-tile" href="/leaderboard">
+          <Link className="portal-menu-tile portal-menu-rewards" href="/leaderboard">
             <Award aria-hidden="true" /><strong>Rewards & leaderboard</strong><span>See weekly SOL rankings and reward details.</span><b>View rankings <span aria-hidden="true">→</span></b>
           </Link>
           <button type="button" className="portal-menu-tile" onClick={() => showScreen("games")}>

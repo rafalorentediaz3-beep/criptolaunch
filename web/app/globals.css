@@ -1034,6 +1034,18 @@ main:has(> .football-portal[data-landing]) { display:grid; align-content:center;
 .portal-menu-tile > b { grid-column:1; grid-row:4; align-self:end; margin-top:3px; color:#21704b; font-size:11px; font-weight:750; }
 .portal-menu-tile:hover { border-color:#263b30; background:#fffffff5; box-shadow:0 4px 12px #15251c2b; }
 .portal-menu-tile:focus-visible,.portal-menu-footer a:focus-visible,.portal-menu-footer button:focus-visible { outline:3px solid #21704b; outline-offset:3px; }
+.portal-menu-tile.portal-menu-rewards {
+  border-color:#a66a0b;
+  background:linear-gradient(135deg,#ffda62,#f6bd2e 54%,#e6a51a);
+  color:#342005;
+}
+.portal-menu-rewards > svg,.portal-menu-rewards > span,.portal-menu-rewards > b { color:#503308; }
+.portal-menu-tile.portal-menu-rewards:hover {
+  border-color:#854f05;
+  background:linear-gradient(135deg,#ffe179,#ffca3f 54%,#ecac21);
+  box-shadow:0 4px 12px #82500438;
+}
+.portal-menu-rewards:focus-visible { outline-color:#825004; }
 .portal-menu-tile.portal-menu-primary { border-color:#173e2c; background:linear-gradient(135deg,#237c53,#145a3b); color:#fff; }
 .portal-menu-primary > svg,.portal-menu-primary > b { color:#d5ffb0; }
 .portal-menu-primary > span { color:#e4f0e9; }
