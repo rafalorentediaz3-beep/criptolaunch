@@ -743,7 +743,9 @@ body:has(.football-portal)::before {
 .header-solana .solana-mark { flex:none; height:auto; }
 .header-rank-mark { display:flex; flex:none; align-items:center; justify-content:center; width:52px; height:32px; overflow:hidden; border:0; border-radius:0; background:transparent; box-shadow:none; }
 .header-rank-mark img { display:block; width:100%; height:100%; object-fit:contain; }
-.header-wallet > .header-rank-button { display:inline-flex; flex:none; padding:0; border:0; border-radius:7px; background:transparent; line-height:0; cursor:pointer; }
+.header-wallet > .header-rank-button { display:grid; justify-items:center; gap:2px; flex:none; padding:3px 0; border:0; border-radius:7px; background:transparent; color:#213e31; cursor:pointer; }
+.header-rank-label { font-size:11px; font-weight:700; line-height:1; }
+.header-rank-button .header-rank-mark { height:22px; }
 .header-rank-button:focus-visible { outline:3px solid #21704b; outline-offset:3px; }
 .header-rank-button:hover .header-rank-mark { filter:brightness(1.12); }
 .rank-guide-dialog { width:min(760px,calc(100vw - 28px)); max-height:min(820px,calc(100dvh - 28px)); overflow:hidden; padding:0; border:1px solid #b8cfc0; border-radius:15px; background:#f7faf7; color:#1b2c24; box-shadow:0 24px 80px #10201870; }
@@ -794,6 +796,7 @@ body:has(.football-portal)::before {
   .header-solana { gap:4px; font-size:12px; }
   .header-solana .solana-mark { width:13px; }
   .header-rank-mark { width:39px; height:34px; }
+  .header-rank-button .header-rank-mark { height:17px; }
   .header-player-profile { width:36px; height:36px; }
   .site-header .header-wallet > .wallet-trigger { padding:8px; font-size:12px; }
   .header-wallet > .wallet-trigger > svg, .header-wallet .wallet-connect-label > span { display:none; }
