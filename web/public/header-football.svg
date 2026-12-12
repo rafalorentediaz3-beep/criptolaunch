@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <path id="sol-stripes" d="M5 0h30l-5 5H0zM0 9h30l5 5H5zM5 18h30l-5 5H0z"/>
+  </defs>
+  <circle cx="128" cy="128" r="120" fill="#060805"/>
+  <circle cx="128" cy="128" r="115" fill="#c6ff00"/>
+  <g fill="#060805">
+    <path d="M101 18q24-7 54-1l38 26q6 10 5 24l-31 13q-27-20-64-25L88 43z"/>
+    <path d="M40 57q17-13 42-16l17 16q-16 21-23 47l-11 30-24 8-24-20q-2-41 23-65z"/>
+    <path d="m171 84 29-10q27 19 34 49 2 17-11 38-20 7-53 1l-14-26z"/>
+    <path d="M83 117q29 18 67 22l15 28-23 42q-33 10-63-7l-21-46z"/>
+    <path d="M77 208q28 14 62 8l26 15q-41 16-83-2l-15-9z"/>
+    <path d="M170 168q25 12 50 0l-6 7q-20 8-44-7zM226 182q-8 22-29 36 20-6 29-27zM20 133q1 23 14 44-5-21-6-44zM55 150q-5 23 10 43-8-23-5-40z"/>
+  </g>
+  <g fill="#a5ce20">
+    <use href="#sol-stripes" transform="translate(129 26) scale(.8)"/>
+    <use href="#sol-stripes" transform="translate(36 74) scale(.85)"/>
+    <use href="#sol-stripes" transform="translate(181 103) scale(.95)"/>
+    <use href="#sol-stripes" transform="translate(91 157) scale(1.25)"/>
+  </g>
+  <circle cx="128" cy="128" r="115" fill="none" stroke="#dcff39" stroke-width="2"/>
+</svg>

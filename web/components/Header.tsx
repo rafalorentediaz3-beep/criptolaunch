@@ -77,16 +77,7 @@ export function Header() {
     <div className="site-header-inner">
       <a href="/" className="site-brand" aria-label="Football Heads home" onClick={restartHome}>
         <span className="brand-mark football-brand-mark">
-          <svg className="brand-ball" viewBox="0 0 32 32" aria-hidden="true">
-            <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" strokeWidth="2" />
-            <path d="m16 10 6 4-2 7h-8l-2-7zM16 4v6M28 12l-6 2M24 26l-4-5M8 26l4-5M4 12l6 2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-            <g className="brand-santa-hat">
-              <path d="M2 5C3 0 5-7 12-10c5-2 10 0 15 4l-3 4-6-3 3 6Z" fill="#ee413f" stroke="#a51e2d" strokeWidth="1.3" strokeLinejoin="round" />
-              <path d="M3 5.7C8 3 14 1.7 21 1.5" fill="none" stroke="#831b2a" strokeWidth="7" strokeLinecap="round" />
-              <path d="M3 5.7C8 3 14 1.7 21 1.5" fill="none" stroke="#fff8f1" strokeWidth="5" strokeLinecap="round" />
-              <circle cx="27" cy="-4" r="3.6" fill="#fff8f1" stroke="#b62934" strokeWidth="1.1" />
-            </g>
-          </svg>
+          <img className="brand-ball" src="/header-football.svg" width={34} height={34} alt="" />
         </span>
         Football Heads<span className="brand-period">.</span>
       </a>
