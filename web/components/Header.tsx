@@ -25,7 +25,7 @@ function RankGuideButton({ level, label }: { level: number; label: string }) {
   return <>
     <button type="button" className="header-rank-button" aria-label={`Your rank is ${label}. View rank requirements.`}
       aria-haspopup="dialog" aria-controls={titleId} onClick={() => dialog.current?.showModal()}>
-      <span className="header-rank-label">Rank</span>
+      <span className="header-rank-label">Rank:</span>
       <HeaderRankMark level={level} label={label} />
     </button>
     <dialog ref={dialog} className="rank-guide-dialog" aria-labelledby={titleId}
@@ -82,8 +82,8 @@ export function Header() {
         </span>
         Football Heads<span className="brand-period">.</span>
       </a>
+      <RankGuideButton level={presence?.rank?.rankLevel ?? 1} label={presence?.rank?.rank ?? "Silver I"} />
       <div className="header-wallet">
-        <RankGuideButton level={presence?.rank?.rankLevel ?? 1} label={presence?.rank?.rank ?? "Silver I"} />
         <span className="header-solana"><SolanaMark />Solana</span>
         {!account && <span className="header-sol-balance">SOL</span>}
         <SolanaWalletButton balance={account ? { text: amount ? `${amount} SOL` : "Wallet", title: walletBalance } : undefined} />

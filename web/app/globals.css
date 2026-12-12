@@ -743,9 +743,9 @@ body:has(.football-portal)::before {
 .header-solana .solana-mark { flex:none; height:auto; }
 .header-rank-mark { display:flex; flex:none; align-items:center; justify-content:center; width:52px; height:32px; overflow:hidden; border:0; border-radius:0; background:transparent; box-shadow:none; }
 .header-rank-mark img { display:block; width:100%; height:100%; object-fit:contain; }
-.header-wallet > .header-rank-button { display:grid; justify-items:center; gap:2px; flex:none; padding:3px 0; border:0; border-radius:7px; background:transparent; color:#213e31; cursor:pointer; }
-.header-rank-label { font-size:11px; font-weight:700; line-height:1; }
-.header-rank-button .header-rank-mark { height:22px; }
+.header-rank-button { display:inline-flex; align-items:center; gap:7px; padding:5px 0; border:0; border-radius:7px; background:transparent; color:#213e31; cursor:pointer; }
+.header-rank-label { font-size:15px; font-weight:750; line-height:1; }
+.header-rank-button .header-rank-mark { width:64px; height:28px; }
 .header-rank-button:focus-visible { outline:3px solid #21704b; outline-offset:3px; }
 .header-rank-button:hover .header-rank-mark { filter:brightness(1.12); }
 .rank-guide-dialog { width:min(760px,calc(100vw - 28px)); max-height:min(820px,calc(100dvh - 28px)); overflow:hidden; padding:0; border:1px solid #b8cfc0; border-radius:15px; background:#f7faf7; color:#1b2c24; box-shadow:0 24px 80px #10201870; }
@@ -796,7 +796,9 @@ body:has(.football-portal)::before {
   .header-solana { gap:4px; font-size:12px; }
   .header-solana .solana-mark { width:13px; }
   .header-rank-mark { width:39px; height:34px; }
-  .header-rank-button .header-rank-mark { height:17px; }
+  .header-rank-button { gap:5px; }
+  .header-rank-label { font-size:13px; }
+  .header-rank-button .header-rank-mark { width:51px; height:22px; }
   .header-player-profile { width:36px; height:36px; }
   .site-header .header-wallet > .wallet-trigger { padding:8px; font-size:12px; }
   .header-wallet > .wallet-trigger > svg, .header-wallet .wallet-connect-label > span { display:none; }
@@ -1000,16 +1002,25 @@ main:has(> .football-portal[data-landing]) { display:grid; align-content:center;
 .portal-menu-stage { display:grid; justify-items:center; gap:14px; padding:clamp(18px,4svh,40px) 0; }
 .site-header,.portal-menu-panel { --portal-menu-width:1040px; --portal-menu-gap:14px; }
 .portal-menu-panel { width:min(100%,var(--portal-menu-width)); margin:auto; padding:0; }
+.site-header .site-header-inner {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  column-gap:var(--portal-menu-gap);
+}
+.site-header-inner > .site-brand { grid-column:1; grid-row:1; justify-self:start; }
+.site-header-inner > .header-rank-button { grid-column:2; grid-row:1; justify-self:center; }
+.site-header-inner > .header-wallet { grid-column:3; grid-row:1; justify-self:end; margin-left:0; }
 @media (min-width:960px) {
   .site-header .site-header-inner {
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:var(--portal-menu-gap);
     width:min(var(--portal-menu-width),calc(100% - 32px));
     padding-inline:0;
   }
-  .site-header-inner > .site-brand { grid-column:1; justify-self:start; }
-  .site-header-inner > .header-wallet { grid-column:3; justify-self:end; margin-left:0; min-width:max-content; }
+}
+@media (max-width:640px) {
+  .site-header .site-header-inner { grid-template-columns:minmax(0,1fr) auto; height:auto; padding-block:8px; gap:6px 8px; }
+  .site-header-inner > .site-brand { grid-column:1 / -1; }
+  .site-header-inner > .header-rank-button { grid-column:1; grid-row:2; }
+  .site-header-inner > .header-wallet { grid-column:2; grid-row:2; }
 }
 .portal-menu-heading { max-width:740px; margin:0 auto 20px; text-align:center; }
 .portal-menu-heading .community-eyebrow { margin:0 0 7px; color:#21704b; font-size:12px; font-weight:750; letter-spacing:.06em; }
