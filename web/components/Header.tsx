@@ -77,7 +77,7 @@ export function Header() {
     <div className="site-header-inner">
       <a href="/" className="site-brand" aria-label="Football Heads home" onClick={restartHome}>
         <span className="brand-mark football-brand-mark">
-          <img className="brand-ball" src="/header-football.svg" width={34} height={34} alt="" />
+          <img className="brand-ball" src="/header-football.svg" width={26} height={26} alt="" />
         </span>
         Football Heads<span className="brand-period">.</span>
       </a>

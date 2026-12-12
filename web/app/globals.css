@@ -1052,7 +1052,7 @@ main:has(> .football-portal[data-landing]) { display:grid; align-content:center;
 }
 @media(prefers-reduced-motion:reduce) { .portal-menu-tile { transition:none; } .portal-menu-tile:hover { transform:none; } }
 .football-brand-mark { position:relative; flex:none; padding:0; border-radius:50%; background:transparent; transition:box-shadow .2s ease,transform .2s ease; }
-.football-brand-mark .brand-ball { display:block; width:100%; height:auto; transform-origin:center; }
+.football-brand-mark .brand-ball { display:block; width:min(26px,100%); height:auto; transform-origin:center; }
 .site-brand:focus-visible .football-brand-mark { box-shadow:0 0 0 5px #21704b1c,0 5px 14px #21704b30; transform:translateY(-1px) scale(1.06); }
 .site-brand:focus-visible .football-brand-mark .brand-ball { animation:brand-ball-bounce .95s ease-in-out infinite; }
 @media(hover:hover) {
