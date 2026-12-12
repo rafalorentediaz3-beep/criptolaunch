@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: football-heads-matches
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: web
+    dockerfilePath: ./Dockerfile.online
+    dockerContext: .
+    autoDeployTrigger: "off"
+    healthCheckPath: /health
+    envVars:
+      - key: MATCH_GATEWAY_ENABLED
+        value: "true"
+      - key: MATCH_DB_PREPROVISIONED
+        value: "true"
+      - key: ALLOWED_ORIGINS
+        value: https://criptolaunch.vercel.app
+      - key: POSTGRES_URL_NON_POOLING
+        sync: false
+      - key: SOLANA_CLUSTER
+        value: mainnet-beta
+      - key: SOLANA_RPC_URL
+        sync: false
+      - key: SOLANA_ESCROW_PROGRAM_ID
+        sync: false
+      - key: REFEREE_KEYPAIR
+        sync: false
+      - key: ELIGIBILITY_MODE
+        value: declaration
+      - key: MAINNET_WAGERS_ENABLED
+        value: "true"

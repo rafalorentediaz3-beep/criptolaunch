@@ -1,0 +1,67 @@
+{
+  "verifiedAt": "2026-11-19T21:01:43.823Z",
+  "network": "mainnet-beta",
+  "programId": "8gbAH18mKiaQwghgDNXDXLKadL3ZiYBbF4ianpftQtn3",
+  "programDataAddress": "FVgmbJHxtXw2XByBzcXAKzLCSXKUGSWENTZpUAMgtUNg",
+  "binarySha256": "d0e3e36c8042a788d59e2c1d79952be2b2b5d7faadf219d2b99ee64ad6da957b",
+  "binaryBytes": 14736,
+  "deployedBinaryMatchesLocal": true,
+  "upgradeAuthority": "2p5hSHE2dsU1mURatBWWWjUUAADTFA946qJ1kBXFpHAz",
+  "treasury": "52Ke8gokk8pyBn2irSzTdC7tAtepD8onfw9QLg2KiWyH",
+  "escrowRentLamports": 1681480,
+  "productionHealth": {
+    "online": true,
+    "wagers": true,
+    "cluster": "mainnet-beta",
+    "programId": "8gbAH18mKiaQwghgDNXDXLKadL3ZiYBbF4ianpftQtn3",
+    "eligibilityMode": "declaration"
+  },
+  "mainnetTransactionsSubmitted": 0,
+  "existingEscrows": {
+    "available": false
+  },
+  "completedAt": "2026-11-19T21:25:17.786Z",
+  "localContractTests": {
+    "passed": 10,
+    "failed": 0
+  },
+  "localCompletedOnlineMatchTests": {
+    "passed": 2,
+    "failed": 0,
+    "winnersTested": [
+      "host",
+      "guest"
+    ],
+    "grossStakeLamports": 10000000,
+    "netPrizeLamports": 19200000,
+    "totalCommissionLamports": 800000,
+    "winnerPaysNetworkFee": true,
+    "refereeBalanceLamports": 0,
+    "finalizedReceiptVerified": true
+  },
+  "mainnetTreasuryVerifiedActive": true,
+  "mainnetTreasuryObservedLamports": 330253364,
+  "actualMainnetPayoutExecuted": false,
+  "limitations": [
+    "No real SOL was transferred during this verification.",
+    "The winner must sign the claim before the escrow settlement deadline.",
+    "The server is the trusted result referee."
+  ],
+  "finalProductionDeployment": "dpl_5xKA7yLfVzrn3tjCiJaZTypEHcvM",
+  "finalProductionVerifiedAt": "2026-11-19T21:40:38.923Z",
+  "additionalUnsignedMainnetSimulation": {
+    "verifiedAt": "2026-11-20T14:52:06.128Z",
+    "plan": "solana/mainnet-smoke-plan.json",
+    "steps": [
+      "create",
+      "fund",
+      "start",
+      "settle",
+      "close"
+    ],
+    "passed": true,
+    "signaturesVerified": false,
+    "broadcast": false,
+    "actualMainnetPayoutExecuted": false
+  }
+}

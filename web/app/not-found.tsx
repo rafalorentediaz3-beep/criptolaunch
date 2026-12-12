@@ -9,7 +9,7 @@ export default function NotFound() {
         The page you&apos;re looking for isn&apos;t here. Head back to the field.
       </p>
       <Link href="/" className="btn-primary mt-6">
-        Back to Discover
+        Back to games
       </Link>
     </div>
   );

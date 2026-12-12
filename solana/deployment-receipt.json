@@ -1,0 +1,14 @@
+{
+  "status": "deployed-verified",
+  "programId": "8gbAH18mKiaQwghgDNXDXLKadL3ZiYBbF4ianpftQtn3",
+  "deployerPublicKey": "2p5hSHE2dsU1mURatBWWWjUUAADTFA946qJ1kBXFpHAz",
+  "upgradeAuthorityPublicKey": "2p5hSHE2dsU1mURatBWWWjUUAADTFA946qJ1kBXFpHAz",
+  "programDataAddress": "FVgmbJHxtXw2XByBzcXAKzLCSXKUGSWENTZpUAMgtUNg",
+  "initialBinarySha256": "d0e3e36c8042a788d59e2c1d79952be2b2b5d7faadf219d2b99ee64ad6da957b",
+  "binaryPath": "target/vault-preview/cabezones_escrow_compact.so",
+  "binarySha256": "fe032c4b6dca64040e7bf7a138020e6f595db8cf5c64b121fa7d9c25dcf15843",
+  "deploymentSignature": "5iQfJfAY2gauqcWQanHHay9QC8BocTUzf1z5xidKFvouegJscSqkgsY1EnyRPyZBBYeW7ByksMjZDJ8A5VEqK4tR",
+  "upgradeSignature": "4BnspRVchPq41NNmCxPBMUpwywshHh4hTzK2UchtytPz1zYR2JjeVKHPSfJYEC9y51fp5mwX8RHkEXjFWbSjhDDb",
+  "upgradeSlot": 475029588,
+  "verifiedAt": "2026-11-28T17:01:12.358Z"
+}

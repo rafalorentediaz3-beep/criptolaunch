@@ -1,0 +1,14 @@
+.git
+**/node_modules
+**/.npm-cache
+**/.install-tmp
+**/.next
+**/target
+**/test-ledger
+**/.anchor
+**/.env*
+**/*.keypair.json
+**/*.sqlite*
+**/*.test.*
+web/data
+secrets

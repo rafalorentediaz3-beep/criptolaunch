@@ -1,0 +1,262 @@
+.frame {
+  --replay-length: 11.5s;
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid #597868;
+  border-radius: 18px;
+  background: #10211f;
+  box-shadow: 0 19px 46px #172c2266;
+  color: #fff;
+}
+
+.field, .stadium, .runnerTrack, .goalGlow { position: absolute; inset: 0; }
+.field { overflow: hidden; }
+.stadium {
+  background: linear-gradient(180deg,#07141880,transparent 42%,#112b1650 72%,#081411c9), url("/images/football/online.webp") center / cover no-repeat;
+  animation: crowdCamera var(--replay-length) ease-in-out infinite;
+}
+.goal {
+  position: absolute;
+  bottom: 25%;
+  width: 10%;
+  height: 23%;
+  border: 2px solid #f1ffe6d9;
+  border-radius: 5px 5px 1px 1px;
+  background: repeating-linear-gradient(90deg,transparent 0 9px,#dceec640 10px 11px), repeating-linear-gradient(0deg,transparent 0 8px,#dceec640 9px 10px), #d6ead212;
+  box-shadow: 0 0 9px #e9ffdf33;
+}
+.goalLeft { left: 3%; transform: skewY(8deg); opacity: .65; }
+.goalRight { right: 3%; transform: skewY(-8deg); }
+.attackerTrack { animation: attackRun var(--replay-length) linear infinite; }
+.defenderTrack { animation: defendRun var(--replay-length) linear infinite; }
+.ballTrack { animation: ballFlight var(--replay-length) linear infinite; }
+.attacker, .defender, .ball { position: absolute; height: auto; }
+.attacker, .defender {
+  bottom: 24%;
+  width: 24%;
+  filter: drop-shadow(0 8px 5px #07140cc4);
+  transform-origin: 50% 92%;
+}
+.attacker {
+  --sprite: url("/images/football/replay-attacker.webp");
+  --body-cut: polygon(0 0,100% 0,100% 66%,69% 67%,53% 71%,30% 72%,0 65%);
+  --kick-cut: polygon(43% 62%,67% 62%,79% 80%,100% 90%,100% 100%,64% 100%,48% 79%);
+  --support-cut: polygon(27% 63%,54% 66%,48% 80%,22% 90%,14% 100%,0 100%,0 78%);
+  --kick-pivot: 53% 68%;
+  --support-pivot: 39% 67%;
+  left: 10%;
+  animation: attackPose var(--replay-length) ease-in-out infinite;
+}
+.defender {
+  --sprite: url("/images/football/replay-defender.webp");
+  --body-cut: polygon(0 0,100% 0,100% 73%,74% 71%,50% 69%,28% 71%,0 70%);
+  --kick-cut: polygon(29% 63%,53% 66%,36% 84%,25% 100%,0 100%,0 89%,15% 76%);
+  --support-cut: polygon(63% 63%,83% 68%,94% 88%,100% 92%,100% 100%,75% 100%,73% 88%,57% 74%);
+  --kick-pivot: 41% 67%;
+  --support-pivot: 68% 69%;
+  left: 62%;
+  animation: defendPose var(--replay-length) ease-in-out infinite;
+}
+.playerBody { position: relative; display: block; width: 100%; height: auto; clip-path: var(--body-cut); }
+.kickingLeg, .supportLeg { position: absolute; inset: 0; background: var(--sprite) center / 100% 100% no-repeat; }
+.kickingLeg { clip-path: var(--kick-cut); transform-origin: var(--kick-pivot); }
+.supportLeg { clip-path: var(--support-cut); transform-origin: var(--support-pivot); }
+.attacker .kickingLeg { animation: attackBoot var(--replay-length) ease-in-out infinite; }
+.defender .kickingLeg { animation: defendBoot var(--replay-length) ease-in-out infinite; }
+.attacker .supportLeg { animation: attackSupport var(--replay-length) ease-in-out infinite; }
+.defender .supportLeg { animation: defendSupport var(--replay-length) ease-in-out infinite; }
+.moveCall {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 5px;
+  padding: 3px 9px;
+  background: #132620f2;
+  color: #f0ffdc;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+  opacity: 0;
+}
+.clearance { animation: clearanceCall var(--replay-length) linear infinite; }
+.volley { animation: volleyCall var(--replay-length) linear infinite; }
+.ball {
+  bottom: 24%;
+  left: 32%;
+  width: 6%;
+  filter: drop-shadow(0 4px 3px #061005cb);
+  animation: ballSpin var(--replay-length) linear infinite;
+}
+.goalGlow {
+  opacity: 0;
+  background: radial-gradient(ellipse at 88% 63%,#e5ffb46b,transparent 49%);
+  animation: goalFlash var(--replay-length) linear infinite;
+}
+.goalCall {
+  position: absolute;
+  top: 30%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(32px, 6vw, 72px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -.055em;
+  text-shadow: 0 5px 22px #061613;
+  color: #edffc1;
+  opacity: 0;
+  animation: goalText var(--replay-length) ease-out infinite;
+}
+
+.top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 7px;
+  padding: 12px;
+}
+.demo, .score, .toggle, .caption, .prize { background: #101f1cea; border: 1px solid #d7f7dc47; }
+.demo {
+  justify-self: start;
+  border-radius: 7px;
+  padding: 5px 8px;
+  color: #e6ffbd;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.score { display: flex; align-items: center; gap: 7px; padding: 5px 8px; border-radius: 8px; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.scoreNumber { position: relative; min-width: .65em; text-align: center; }
+.teamWhite, .teamClaret { border-radius: 3px; padding: 3px 4px; font-size: 9px; letter-spacing: .04em; }
+.teamWhite { background:#dbe8dc; color:#192e24; }
+.teamClaret { background:#713a58; color:#fff; }
+.before { animation: firstScore var(--replay-length) step-end infinite; }
+.after { position:absolute; inset:0; opacity:0; animation: finalScore var(--replay-length) step-end infinite; color:#e6ffbd; }
+.toggle { display:grid; place-items:center; justify-self:end; width:36px; height:36px; border-radius:8px; color:#fff; }
+.toggle:hover { background:#355446; }
+.toggle:focus-visible { outline:2px solid #ddffaf; outline-offset:2px; }
+.prize {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  display: grid;
+  gap: 2px;
+  padding: 7px 15px;
+  border-radius: 9px;
+  text-align: center;
+  white-space: nowrap;
+  color: #e6ffbd;
+  opacity: 0;
+  animation: prizeDrop var(--replay-length) ease-out infinite;
+}
+.prize span { color:#d9e9dc; font-size:12px; }
+.prize strong { font-size:clamp(18px,3vw,34px); font-weight:850; line-height:1.15; }
+.caption { position:absolute; bottom:9px; left:12px; padding:4px 8px; border-radius:6px; color:#e3f0e5; font-size:11px; }
+.frame[data-motion="pause"] .animated, .frame[data-visible="false"] .animated { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .frame[data-motion="auto"] .animated { animation-play-state: paused; } }
+@media (max-width: 760px) {
+  .frame { flex: none; width: 100%; border-radius: 13px; }
+  .top { padding: 8px; }
+  .demo { font-size: 10px; padding: 4px 5px; }
+  .score { font-size: 14px; gap: 4px; padding: 4px; }
+  .toggle { width: 30px; height: 30px; }
+  .caption { bottom: 6px; left: 8px; font-size: 10px; padding: 2px 5px; }
+}
+
+@keyframes crowdCamera { 0%,100% { transform:scale(1.025); } 32% { transform:scale(1.10) translateX(-1%); } 70% { transform:scale(1.085) translateX(1%); } }
+@keyframes attackRun {
+  0%,100% { transform:translate3d(0,0,0); opacity:1; }
+  9% { transform:translate3d(6%,-2%,0); }
+  20% { transform:translate3d(14%,0,0); }
+  29% { transform:translate3d(22%,-14%,0); }
+  40% { transform:translate3d(25%,0,0); }
+  54% { transform:translate3d(22%,0,0); }
+  64% { transform:translate3d(26%,-12%,0); }
+  72% { transform:translate3d(32%,0,0); }
+  84% { transform:translate3d(34%,-4%,0); }
+  94% { transform:translate3d(36%,0,0); opacity:1; }
+  96% { opacity:0; }
+  98% { transform:translate3d(0,0,0); opacity:0; }
+}
+@keyframes defendRun {
+  0%,100% { transform:translate3d(0,0,0); opacity:1; }
+  23% { transform:translate3d(-7%,0,0); }
+  35% { transform:translate3d(-4%,-18%,0); }
+  43% { transform:translate3d(0,-5%,0); }
+  54% { transform:translate3d(5%,0,0); }
+  66% { transform:translate3d(3%,-12%,0); }
+  75% { transform:translate3d(10%,0,0); }
+  94% { transform:translate3d(12%,0,0); opacity:1; }
+  96% { opacity:0; }
+  98% { transform:translate3d(0,0,0); opacity:0; }
+}
+@keyframes ballFlight {
+  0%,100% { transform:translate3d(0,0,0); opacity:1; }
+  20% { transform:translate3d(13%,0,0); }
+  35% { transform:translate3d(27%,-33%,0); }
+  40% { transform:translate3d(29%,-24%,0); }
+  53% { transform:translate3d(17%,0,0); }
+  61% { transform:translate3d(22%,-9%,0); }
+  65% { transform:translate3d(24%,-32%,0); }
+  71% { transform:translate3d(44%,-25%,0); }
+  75% { transform:translate3d(56%,-13%,0); }
+  80% { transform:translate3d(59%,-3%,0); }
+  94% { transform:translate3d(60%,0,0); opacity:1; }
+  96% { opacity:0; }
+  98% { transform:translate3d(0,0,0); opacity:0; }
+}
+@keyframes attackPose { 0%,100% { transform:rotate(-5deg); } 29%,64% { transform:rotate(-18deg) scale(1.05); } 42%,72% { transform:rotate(6deg); } 81% { transform:rotate(-9deg) scale(1.07); } }
+@keyframes defendPose { 0%,100% { transform:rotate(4deg); } 35% { transform:rotate(17deg); } 55% { transform:rotate(-5deg); } 70% { transform:rotate(29deg); } 83% { transform:rotate(5deg); } }
+@keyframes attackBoot {
+  0%,100% { transform:rotate(0); }
+  6%,15% { transform:rotate(-12deg); }
+  10%,18%,23% { transform:rotate(13deg); }
+  27% { transform:rotate(-27deg); }
+  38%,52% { transform:rotate(0); }
+  58% { transform:rotate(19deg); }
+  65% { transform:rotate(-51deg); }
+  69% { transform:rotate(-26deg); }
+  76% { transform:rotate(0); }
+}
+@keyframes attackSupport {
+  0%,100% { transform:rotate(0); }
+  6%,15% { transform:rotate(13deg); }
+  10%,18% { transform:rotate(-12deg); }
+  27%,64% { transform:rotate(14deg); }
+  39%,77% { transform:rotate(0); }
+}
+@keyframes defendBoot {
+  0%,100% { transform:rotate(0); }
+  26% { transform:rotate(-12deg); }
+  35% { transform:rotate(42deg); }
+  40% { transform:rotate(24deg); }
+  51% { transform:rotate(0); }
+  68% { transform:rotate(17deg); }
+  81% { transform:rotate(0); }
+}
+@keyframes defendSupport {
+  0%,100% { transform:rotate(0); }
+  28% { transform:rotate(12deg); }
+  36% { transform:rotate(-17deg); }
+  50% { transform:rotate(0); }
+  67% { transform:rotate(-13deg); }
+  79% { transform:rotate(0); }
+}
+@keyframes clearanceCall { 0%,31%,50%,100% { opacity:0; } 35%,45% { opacity:1; } }
+@keyframes volleyCall { 0%,59%,76%,100% { opacity:0; } 64%,72% { opacity:1; } }
+@keyframes ballSpin { 0% { transform:rotate(0deg); } 100% { transform:rotate(1080deg); } }
+@keyframes goalFlash { 0%,73%,89%,100% { opacity:0; } 77% { opacity:1; } }
+@keyframes goalText { 0%,73%,100% { opacity:0; transform:translateY(8px) scale(.9); } 77%,87% { opacity:1; transform:translateY(0) scale(1); } 94% { opacity:0; transform:translateY(-4px) scale(1.04); } }
+@keyframes prizeDrop { 0%,76%,100% { opacity:0; transform:translate(-50%,10px) scale(.96); } 80%,95% { opacity:1; transform:translate(-50%,0) scale(1); } }
+@keyframes firstScore { 0% { opacity:1; } 75% { opacity:0; } 99% { opacity:1; } }
+@keyframes finalScore { 0% { opacity:0; } 75% { opacity:1; } 99% { opacity:0; } }

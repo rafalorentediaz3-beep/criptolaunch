@@ -1,57 +1,14 @@
 import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Privacy",
-  description: "What data this site collects and the third-party services it relies on.",
-  alternates: { canonical: "/privacy" },
-};
-
+export const metadata: Metadata = { title: "Privacy | Football Heads", alternates: { canonical: "/privacy" } };
+const sections = [
+  ["Wallet and sign-in", "The app uses your public address and a login signature to identify you. It does not request private keys, recovery phrases or general access to your funds. A temporary reconnect session is stored in this browser tab."],
+  ["Games and deposits", "The server stores players' public addresses, controls, results and escrow references to simulate games, reconnect players and verify payouts. Settled room records are retained for up to 30 days. Score summaries of completed online games are retained to calculate lifetime goal totals. The public rankings display shortened wallet addresses. Solana records are public and cannot be deleted through this app. Local escrow recovery data stays in your browser until you delete it."],
+  ["Room chat", "The server keeps up to 10 recent messages with the room so both players can read them when they reconnect. The public room list does not include these messages."],
+  ["Player profiles and messages", "When you create a player profile, your username, avatar, online status, friends, online goals and total confirmed match stakes are public. The server stores private messages and shows the latest 50 messages in each conversation to its two signed-in participants. Your browser can remember your profile session for up to 30 days. Disconnecting your wallet ends the profile session."],
+  ["Wager declaration", "We store your confirmation that you are 18 or older and its timestamp for access to all online rooms. We do not request identity documents or a birth date. The declaration expires with the session after one hour. You can withdraw it by unchecking the box. Expired sessions are deleted when new sessions are opened and by scheduled server cleanup."],
+  ["Service providers", "The website, match server, RPC providers and your wallet process the connections needed to provide this service. Their operators may record technical data, including your IP address. Google Analytics is loaded only if the operator enables it in production."],
+  ["Your session", "You can disconnect your wallet in the header and delete local site data through your browser. Disconnecting during an online game does not pause it: the reconnect deadlines described in the rules still apply."],
+];
 export default function PrivacyPage() {
-  return (
-    <div className="mx-auto max-w-2xl space-y-4 py-2 text-sm leading-relaxed text-neutral-300">
-      <h1 className="text-xl font-bold tracking-tight text-neutral-100">Privacy</h1>
-      <p className="text-neutral-400">
-        This is an open-source, client-side dApp. We do not run user accounts and we do not
-        collect names, emails, or passwords. This page explains the limited data involved.
-      </p>
-
-      <h2 className="pt-2 text-sm font-bold text-neutral-100">What we collect</h2>
-      <ul className="list-disc space-y-1 pl-5 text-neutral-400">
-        <li>
-          <span className="text-neutral-200">Analytics.</span> We use Google Analytics to measure
-          aggregate, anonymized usage (page views, rough geography). You can opt out with a browser
-          extension or by blocking analytics.
-        </li>
-        <li>
-          <span className="text-neutral-200">Wallet address.</span> When you connect a wallet or make
-          a transaction, your public address is visible on-chain — that is inherent to any blockchain,
-          not something we store off-chain.
-        </li>
-        <li>
-          <span className="text-neutral-200">Uploads.</span> A launch image you upload is pinned to
-          IPFS (public, content-addressed, permanent) and referenced in the on-chain launch event.
-        </li>
-      </ul>
-
-      <h2 className="pt-2 text-sm font-bold text-neutral-100">Third-party services</h2>
-      <p className="text-neutral-400">
-        To function, the app sends requests to: RPC providers (e.g. Alchemy) for chain reads, Pinata
-        for IPFS pinning, and GeckoTerminal for price/volume data. These providers may log request
-        metadata (such as IP addresses) under their own privacy policies. We proxy chain reads
-        server-side so provider API keys never reach your browser.
-      </p>
-
-      <h2 className="pt-2 text-sm font-bold text-neutral-100">No sale of data</h2>
-      <p className="text-neutral-400">
-        We do not sell personal data. This is an unaudited demo project; use at your own risk. See the{" "}
-        <a
-          href="/terms"
-          className="underline decoration-neutral-700 underline-offset-2 hover:text-neutral-200"
-        >
-          Terms &amp; Disclaimers
-        </a>
-        .
-      </p>
-    </div>
-  );
+  return <div className="mx-auto max-w-3xl space-y-6 py-4 text-base leading-7 text-slate-600"><h1 className="text-3xl font-black text-slate-900">Privacy</h1>{sections.map(([title,text]) => <section key={title}><h2 className="text-lg font-bold text-slate-900">{title}</h2><p className="mt-2">{text}</p></section>)}</div>;
 }

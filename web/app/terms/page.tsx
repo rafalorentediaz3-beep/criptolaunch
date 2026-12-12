@@ -1,70 +1,16 @@
 import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Terms & Disclaimers",
-};
-
-const sections: Array<{ title: string; body: string[] }> = [
-  {
-    title: "No endorsement",
-    body: [
-      "This site is permissionless software: anyone can create a token here without our review or approval. The tokens listed on this site are created and promoted by third parties. We do not endorse, recommend, vet, audit, or vouch for any token, its creator, or its community. Appearing on this site means nothing beyond the fact that someone paid gas to deploy it.",
-    ],
-  },
-  {
-    title: "Not financial advice",
-    body: [
-      "Nothing on this site is investment, financial, legal, or tax advice. These tokens are extremely volatile and most go to zero. Never trade more than you can afford to lose entirely, and do your own research.",
-    ],
-  },
-  {
-    title: "Unaudited software, no warranty",
-    body: [
-      "The smart contracts and this interface are an open-source demonstration. They are provided “as is”, without warranty of any kind, and have not undergone a professional security audit. Bugs may exist that cause partial or total loss of funds. Use entirely at your own risk.",
-      "Launch liquidity positions are locked permanently and irreversibly by design. Nobody (including us) can withdraw the principal.",
-    ],
-  },
-  {
-    title: "Fees",
-    body: [
-      "Every token launches into a Uniswap V3 pool at the 1% fee tier. Swap fees on the permanently locked liquidity position accrue and are split 50/50 between the token's creator and the protocol treasury. These fees are disclosed here and visible on-chain.",
-    ],
-  },
-  {
-    title: "Your responsibility",
-    body: [
-      "You are solely responsible for complying with the laws of your jurisdiction, including any restrictions on trading digital assets. Do not use this site where doing so would be unlawful. You are responsible for the security of your own wallet and keys.",
-    ],
-  },
-  {
-    title: "Third-party services",
-    body: [
-      "Price charts may be provided by GeckoTerminal, and trading happens on Uniswap V3. Those services are independent of this site and carry their own terms.",
-    ],
-  },
+import { REGULATION_SECONDS } from "@/lib/soccer";
+import { SOLANA_CLUSTER } from "@/lib/solana/config";
+export const metadata: Metadata = { title: "Rules & terms | Football Heads" };
+const sections = [
+  ["Matches", `Each game is played by two players. Both players must confirm they are ready. SOL matches also require both stakes to clear before play starts. Rooms expire one hour after creation. Regular time lasts ${REGULATION_SECONDS} seconds. An online draw goes to golden goal and the next goal wins.`],
+  ["Equal stakes", "When wagers are enabled, both players approve exactly the same amount of SOL. A 4% platform fee is collected from each deposit; the rest forms the prize. Two stakes of 1.00 SOL pay 0.08 SOL in platform fees and leave 1.92 SOL for the winner."],
+  ["Wallet and fees", "Connecting your wallet or signing in does not transfer SOL. The 4% platform fee is collected when each stake is deposited and is not refunded on cancellation. Each player pays the network fee for their deposit. The second deposit also starts the game in the same transaction. Football Heads pays the network fee for automatic payouts. If automatic payment is unavailable, the winner can sign a claim and pay its network fee. A wallet requesting a refund or closing an account pays that transaction's network fee. The host fronts the account reserve and can recover it by closing the receipt after the game is settled."],
+  ["Results", "The server simulates the game and acts as a trusted referee. Browsers send player controls only. The Solana program limits prize recipients to the two players, but trusts the referee to determine the result."],
+  ["Disconnections", "A disconnected player has 30 seconds to return. If they do not return while the other player stays connected, they forfeit. Leaving voluntarily also awards the win to the opponent. If both players disconnect, the game is cancelled and net deposits can be refunded."],
+  ["Cancellation and recovery", "Before the opponent matches a stake, the host can cancel and recover the net deposit. If deposits are not completed or the service cannot finish the game, the escrow deadlines allow net deposits to be refunded. The 4% platform fee already collected and network fees are not refunded. My deposits lets you recover funds directly through Solana even when the game server is offline."],
+  ["Wager access", "Before creating or joining any online room, including a free room, check the box confirming that you are 18 or older. The declaration is linked to your authenticated wallet session for one hour; it does not verify documents, prove your age or establish legal eligibility in any country. Free CPU and local games do not require an online session."],
 ];
-
 export default function TermsPage() {
-  return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-bold text-neutral-100">Terms &amp; Disclaimers</h1>
-      <p className="mt-2 text-sm text-neutral-400">
-        By using this site you accept the following. If you do not agree, do not use it.
-      </p>
-
-      <div className="mt-8 space-y-8">
-        {sections.map((s) => (
-          <section key={s.title}>
-            <h2 className="mb-2 font-semibold text-amber-500">{s.title}</h2>
-            {s.body.map((p, i) => (
-              <p key={i} className="mb-2 text-sm leading-relaxed text-neutral-300">
-                {p}
-              </p>
-            ))}
-          </section>
-        ))}
-
-      </div>
-    </main>
-  );
+  return <div className="mx-auto max-w-3xl space-y-7 py-4 text-base leading-7 text-slate-600"><div><h1 className="text-3xl font-black text-slate-900">Game rules & terms</h1><p className="mt-3 text-emerald-800">{SOLANA_CLUSTER === "mainnet-beta" ? "Network: Solana mainnet." : "Network: Solana test network. Devnet SOL has no real value."}</p></div>{sections.map(([title,text]) => <section key={title}><h2 className="text-lg font-bold text-slate-900">{title}</h2><p className="mt-2">{text}</p></section>)}</div>;
 }

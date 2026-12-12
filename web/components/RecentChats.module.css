@@ -1,0 +1,18 @@
+.dock { position: fixed; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 35; }
+.toggle { display: grid; justify-items: start; gap: 4px; max-width: calc(100vw - 28px); box-shadow: 0 4px 15px #12281b36; }
+.label, .notices, .unread { display: flex; align-items: center; }
+.label { gap: 8px; }
+.notices { flex-wrap: wrap; gap: 4px; }
+.notices:empty { display: none; }
+.unread { gap: 4px; min-height: 20px; padding: 3px 6px; border-radius: 999px; background: #fff; color: #15583b; font-size: 11px; font-weight: 800; line-height: 1.15; }
+.panel { position: absolute; bottom: calc(100% + 8px); right: 0; width: min(295px, calc(100vw - 28px)); max-height: min(420px, 60dvh); overflow: auto; overscroll-behavior: contain; border: 1px solid #cddcd2; border-radius: 12px; background: #fcfefc; box-shadow: 0 8px 26px #12281b33; color: #172d22; }
+.panel header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid #dfe9e2; }
+.panel h2 { font-size: 15px; font-weight: 800; }
+.panel header button { padding: 5px; border-radius: 6px; }
+.panel p { padding: 12px; font-size: 14px; }
+.panel ul { margin: 0; padding: 5px; list-style: none; }
+.panel li a { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 7px; color: #1e6d4a; }
+.panel li a:hover, .panel header button:hover { background: #eaf3ed; }
+.panel :global(.team-portrait) { width: 32px; height: 36px; }
+.players { display: block; padding: 9px 12px; border-top: 1px solid #dfe9e2; color: #1e6d4a; font-size: 14px; }
+.players:hover { text-decoration: underline; }

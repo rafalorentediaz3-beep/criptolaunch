@@ -1,0 +1,24 @@
+services:
+  matches:
+    build:
+      context: .
+      dockerfile: Dockerfile.match
+    restart: unless-stopped
+    env_file: web/.env.online
+    environment:
+      HOST: 0.0.0.0
+      MATCH_DB_PATH: /app/data/matches.sqlite
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - match-data:/app/data
+    # Add a read-only secret mount and REFEREE_KEYPAIR_FILE when enabling SOL:
+    # secrets:
+    #   - referee
+    # REFEREE_KEYPAIR_FILE=/run/secrets/referee
+    stop_grace_period: 15s
+volumes:
+  match-data:
+# secrets:
+#   referee:
+#     file: ./secrets/referee.json

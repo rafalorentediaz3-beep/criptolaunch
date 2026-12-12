@@ -1,0 +1,25 @@
+[package]
+name = "cabezones-escrow-compact"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+pinocchio = { version = "=0.11.2", default-features = false, features = ["cpi", "account-resize"] }
+pinocchio-system = "=0.6.1"
+
+[features]
+vault-preview = []
+
+[workspace]
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

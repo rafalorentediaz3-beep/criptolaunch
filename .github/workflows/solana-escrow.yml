@@ -1,0 +1,54 @@
+name: Solana escrow validation
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'solana/**'
+      - 'web/lib/solana/**'
+      - 'web/server/**'
+      - '.github/workflows/solana-escrow.yml'
+permissions:
+  contents: read
+jobs:
+  escrow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install application dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: web
+      - name: Verify physics, authentication and authoritative server
+        run: npm test
+        working-directory: web
+      - name: Build the production website
+        run: npm run build
+        working-directory: web
+      - name: Install Solana and Anchor tooling
+        shell: bash
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSfL https://release.anza.xyz/v4.3.2/install -o /tmp/agave-install.sh
+          sh /tmp/agave-install.sh
+          curl --proto '=https' --tlsv1.2 -sSfL https://github.com/otter-sec/anchor/releases/download/v1.2.2/anchor-1.2.2-x86_64-unknown-linux-gnu -o /tmp/anchor-1.2.2
+          echo 'e2c35a973bcfe476f3a89b120e99820f917229faf33d3e71f6625bd94199e741  /tmp/anchor-1.2.2' | sha256sum --check
+          install -m 755 /tmp/anchor-1.2.2 "$HOME/.cargo/bin/anchor"
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> "$GITHUB_PATH"
+      - name: Select pinned Anchor and generate a local-only test identity
+        run: |
+          anchor --version
+          solana-keygen new --no-bip39-passphrase --silent --outfile "$HOME/.config/solana/id.json"
+      - name: Build and validate escrow with a local validator
+        working-directory: solana
+        run: |
+          mkdir -p target/deploy
+          solana-keygen new --no-bip39-passphrase --silent --outfile target/deploy/cabezones_escrow-keypair.json
+          anchor keys sync
+          anchor build
+          bash scripts/build-compact.sh
+          NO_DNA=1 anchor test --skip-build --validator legacy

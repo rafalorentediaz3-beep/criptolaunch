@@ -1,0 +1,76 @@
+.page {
+  width: min(1120px, calc(100% - 32px));
+  margin: clamp(20px, 4vw, 52px) auto;
+  display: grid;
+  gap: 18px;
+  color: #172a22;
+}
+
+.summary,
+.panel {
+  border: 1px solid #d5e0d9;
+  border-radius: 16px;
+  padding: clamp(18px, 3vw, 32px);
+}
+
+.summary {
+  color: #f3fbf7;
+  border-color: #355448;
+  background: linear-gradient(120deg, #15342b, #151d2b);
+}
+
+.summaryTop,
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.summary h1 { font-size: clamp(30px, 5vw, 52px); font-weight: 780; line-height: 1.05; }
+.summary p { margin-top: 12px; color: #d3e2d9; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.metrics > div { background: #ffffff10; padding: 13px 15px; border-radius: 8px; }
+.metrics dt { color: #c0d3ca; font-size: 13px; }
+.metrics dd { display: flex; align-items: center; gap: 7px; padding-top: 4px; font-size: 19px; font-weight: 690; font-variant-numeric: tabular-nums; }
+.panel { background: #fff; }
+.panel h2 { font-size: clamp(21px, 3vw, 28px); font-weight: 750; }
+.panel h2 small { margin-left: 5px; color: #577267; font-size: 14px; vertical-align: middle; }
+.panel p { color: #4b6257; margin-top: 7px; line-height: 1.55; }
+.panel a { color: #1b6548; }
+.panel a:hover { text-decoration: underline; }
+.sectionHeading a { display: inline-flex; gap: 4px; align-items: center; font-size: 14px; white-space: nowrap; }
+.sectionHeading > span { color: #4b6257; font-size: 14px; }
+.dailyFees { width: 100%; margin-top: 12px; font-size: 14px; }
+.dailyFees th, .dailyFees td { border-bottom: 1px solid #e1e9e4; padding: 8px 0; text-align: left; }
+.dailyFees th { font-weight: 600; }
+.dailyFees thead { color: #4b6257; }
+.dailyFees tr > :last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+.rules,
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 14px 22px;
+  margin-top: 19px;
+}
+
+.rules article { border-top: 1px solid #d3e1d8; padding-top: 12px; }
+.rules h3 { font-weight: 700; }
+.rules p { font-size: 14px; }
+.roster { gap: 0 18px; }
+.roster li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; border-top: 1px solid #e1e9e4; padding: 9px 0; font-size: 14px; overflow-wrap: anywhere; }
+.roster li strong { font-weight: 670; }
+.roster li a { font-size: 13px; }
+.playerRanking { list-style: decimal inside; margin-top: 12px; }
+.playerRanking li { border-top: 1px solid #e1e9e4; padding: 9px 0; }
+.playerRanking strong { font-variant-numeric: tabular-nums; margin-inline: 5px 9px; }
+.playerRanking span { color: #4b6257; font-size: 14px; }

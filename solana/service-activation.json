@@ -1,0 +1,221 @@
+{
+  "status": "active-verified",
+  "verifiedAt": "2026-11-20T15:42:12.083Z",
+  "url": "https://criptolaunch.vercel.app",
+  "deploymentId": "dpl_FSPU1RH67Rb31cDUuN9S5m9RbtPW",
+  "cluster": "mainnet-beta",
+  "programId": "8gbAH18mKiaQwghgDNXDXLKadL3ZiYBbF4ianpftQtn3",
+  "referee": "GH8La7PN2CpkPS9e3T4vij684UQhhHukDAxqMYgxCfhh",
+  "treasury": "52Ke8gokk8pyBn2irSzTdC7tAtepD8onfw9QLg2KiWyH",
+  "feeBasisPoints": 400,
+  "playerPaysNetwork": true,
+  "eligibility": {
+    "mode": "declaration",
+    "allCountries": true,
+    "adultCheckbox": true,
+    "sessionHours": 1,
+    "additionalWalletSignature": false,
+    "identityOrAgeVerified": false,
+    "onlineAgeOnlyAllowedForFreeRooms": true,
+    "allOnlineRoomsRequireAdultDeclaration": true
+  },
+  "validation": {
+    "automatedTests": 85,
+    "productionBuild": true,
+    "productionTwoBrowserMatch": true,
+    "liveRoomDiscovery": true,
+    "remoteControls": true,
+    "sessionReconnect": true,
+    "declarationResume": true,
+    "mainnetTransfersInBrowserCheck": 0,
+    "productionErrorLogs": 0,
+    "publicVisitorWithoutWallet": true,
+    "publicSolRoomStakeVerified": "0.02 SOL",
+    "desktopMobileVisualReview": true,
+    "englishSignInMessage": true,
+    "englishCountryNames": true,
+    "englishRulesPrivacyManifest": true,
+    "productionCpuAndLocalControls": true,
+    "simultaneousAnonymousVisitors": 6,
+    "concurrentTwoPlayerMatch": true,
+    "stableHealthSamples": 10,
+    "stableHealthWindowSeconds": 30,
+    "modeCardsScrollToPlay": true,
+    "defaultForwardSkins": true,
+    "publicBackgroundAssets": true,
+    "lightThemeDesktopMobile": true,
+    "walletChooserAndSwitch": true,
+    "allOnlineRoomsRequireAdultDeclaration": true,
+    "serverRejectsUndeclaredFreeRoom": true,
+    "compatibleWalletTestMatrix": [
+      "Phantom injected",
+      "Solflare injected",
+      "Backpack injected",
+      "MetaMask Wallet Standard",
+      "Trust Wallet Wallet Standard"
+    ],
+    "walletTestsUseSimulatedProviders": true,
+    "realExtensionsExercised": false,
+    "communityLandingProduction": true,
+    "caComingSoonPlaceholder": false,
+    "animatedLogoHover": true,
+    "logoReducedMotionRespected": true,
+    "communityDesktopMobileFit": true,
+    "heroButtonsScrollToPlay": true,
+    "manualWalletSelectionSurvivesFocus": true,
+    "stakeLinkPrefillsWithoutSigning": true,
+    "productionHealthHttpStatus": 200,
+    "productionOnlineRegressionVerifiedAt": "2026-11-20T15:06:34.717Z",
+    "caHeadingOnly": true,
+    "blurredFootballBackdropProduction": true,
+    "backgroundDesktopMobileVerifiedAt": "2026-11-20T15:18:38.630Z",
+    "contactAndTitleProduction": true,
+    "identicalTeamsRejectedServer": true,
+    "identicalTeamsRejectedPublicAndCode": true,
+    "directSameTeamWebSocketJoinRejected": true,
+    "distinctTeamsCpuAndLocal": true,
+    "sameTeamRejectionLeavesRoomUnchanged": true,
+    "originalBrandAndHeadlineRetained": true,
+    "tokenCardDesktopMobileProduction": true,
+    "heroCandlesDesktopMobileProduction": true,
+    "brandAndSpotifyProduction": true,
+    "narrowMobileWidth320Verified": true,
+    "currentBrandAuthTestsPassed": 4
+  },
+  "publicRooms": {
+    "anonymous": true,
+    "liveUpdates": true,
+    "equalStake": true,
+    "allWaitingRooms": true,
+    "chooseStakeBeforeCreation": true,
+    "defaultStakeSol": "0.01",
+    "explicitFreeChoice": true,
+    "prizePreview": true,
+    "adultDeclarationRequiredForCreateAndJoin": true,
+    "freeRoomsIncludedInAgeGate": true
+  },
+  "gameplay": {
+    "goalLine": 86,
+    "goalTop": 260,
+    "footRadius": 7.38,
+    "goalRoofsReturnBallToField": true,
+    "playerScale": 0.82
+  },
+  "design": "Light football portal with a soft blurred football pitch behind the homepage, opaque white panels, English community landing, CA placeholder and animated ball logo.",
+  "locale": "en",
+  "referenceUrl": "https://www.play-games.com/es/juegos-futbol-de-cabeza.html",
+  "brand": "Football Heads",
+  "backgrounds": [
+    "public/images/football/online.webp",
+    "public/images/football/solo.webp",
+    "public/images/football/local.webp"
+  ],
+  "backgroundPrompts": "web/docs/FOOTBALL-BACKGROUNDS.md",
+  "skins": [
+    {
+      "club": "Real Madrid",
+      "forward": "Kylian Mbappé"
+    },
+    {
+      "club": "Barcelona",
+      "forward": "Lamine Yamal"
+    },
+    {
+      "club": "Manchester United",
+      "forward": "Benjamin Šeško"
+    },
+    {
+      "club": "Liverpool",
+      "forward": "Alexander Isak"
+    },
+    {
+      "club": "Paris Saint-Germain",
+      "forward": "Ousmane Dembélé"
+    }
+  ],
+  "databaseConnections": {
+    "queries": "transaction pool (Supabase 6543)",
+    "persistentListenersAndLeaderLease": "session pool (Supabase 5432)",
+    "queryPoolMax": 2,
+    "sessionPoolMax": 1,
+    "idleGatewayCleanup": true,
+    "idleClientErrorHandling": true,
+    "observedSessionLimitIssueResolved": true
+  },
+  "wallets": {
+    "commonChoices": [
+      "Phantom",
+      "MetaMask",
+      "Solflare",
+      "Backpack",
+      "Trust Wallet"
+    ],
+    "walletStandardDiscovery": true,
+    "legacyInjectedAdapters": [
+      "Phantom",
+      "Solflare",
+      "Backpack"
+    ],
+    "metaMaskSdkFallback": true,
+    "missingWalletsUseOfficialDownloadLinks": true,
+    "changeWallet": true
+  },
+  "legalInformation": {
+    "page": "/legal",
+    "operatorDetailsProvided": false,
+    "licenceProvided": false,
+    "regulatoryAuthorisationCertified": false,
+    "ageIdentityVerified": false
+  },
+  "payoutVerification": {
+    "report": "solana/payout-verification.json",
+    "deployedBinaryMatchesTestedBinary": true,
+    "localContractTests": 10,
+    "localCompletedMatchPayoutTests": 2,
+    "bothWinnersVerified": true,
+    "finalizedReceiptsVerified": true,
+    "actualMainnetPayoutExecuted": false
+  },
+  "deploymentUrl": "https://criptolaunch-5bvl6wvb8-rafa-f3a0.vercel.app",
+  "communityToken": {
+    "status": "not_announced",
+    "display": "CA",
+    "tokenAddress": null,
+    "tokenRequiredToPlay": false,
+    "distinguishedFromWagerEscrow": true,
+    "proposedPair": {
+      "symbol": "ZEREBRO",
+      "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+      "status": "not_confirmed",
+      "poolAddress": null
+    },
+    "decorativeChart": {
+      "enabled": false
+    }
+  },
+  "mainnetPayoutSmoke": {
+    "status": "stopped_by_user_testing_with_friend",
+    "plan": "solana/mainnet-smoke-plan.json",
+    "actualMainnetPayoutExecuted": false,
+    "stakeSOL": "0.0001",
+    "guestIsFeeTreasury": true,
+    "unsignedFullFlowSimulationPassed": true
+  },
+  "designUpdatedAt": "2026-11-20T18:24:14.260Z",
+  "landingHeadline": "Football Heads.",
+  "landingEyebrow": "Football Heads · Solana",
+  "contact": {
+    "page": "/contact",
+    "xButton": true,
+    "xAccountConfigured": false,
+    "emailConfigured": false,
+    "status": "user_will_supply_details_later"
+  },
+  "music": {
+    "provider": "Spotify",
+    "playlist": "Top 50 - Global",
+    "url": "https://open.spotify.com/playlist/37i9dQZEVXbMDoHDwVN2tF",
+    "opensNewTab": true,
+    "autoplay": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "status": "stopped_by_user_testing_with_friend",
+  "quotedAt": "2026-11-20T14:52:06.128Z",
+  "network": "mainnet-beta",
+  "host": "2p5hSHE2dsU1mURatBWWWjUUAADTFA946qJ1kBXFpHAz",
+  "guest": "52Ke8gokk8pyBn2irSzTdC7tAtepD8onfw9QLg2KiWyH",
+  "programId": "8gbAH18mKiaQwghgDNXDXLKadL3ZiYBbF4ianpftQtn3",
+  "treasury": "52Ke8gokk8pyBn2irSzTdC7tAtepD8onfw9QLg2KiWyH",
+  "guestIsTreasury": true,
+  "stakeLamports": 100000,
+  "stakeSOL": "0.0001",
+  "prizeSOL": "0.000192",
+  "totalCommissionSOL": "0.000008",
+  "estimatedNetworkFeesLamports": {
+    "hostDeposit": 5000,
+    "guestDepositAndStart": 10000,
+    "winnerClaim": 10000,
+    "recoverReserve": 5000
+  },
+  "estimatedNetworkTotalSOL": "0.00003",
+  "solUsd": 70.675,
+  "estimatedNetworkTotalUSD": 0.00212025,
+  "recoverableEscrowReserveSOL": "0.00168148",
+  "balancesLamports": {
+    "host": 155588617,
+    "guest": 330253364
+  },
+  "hostBalanceSufficient": true,
+  "guestBalanceSufficient": true,
+  "initialDepositSimulation": "passed_without_signing_or_broadcasting",
+  "fullFlowSimulation": "create_fund_start_settle_close_passed_unsigned_no_broadcast",
+  "startUrl": "https://criptolaunch.vercel.app/?stake=0.0001",
+  "walletSignaturesRequired": true,
+  "mainnetTransactionsSubmitted": 0,
+  "note": "The second player is also the fee recipient, so its exact transaction balance change combines both roles. All signature approvals remain in the owner's wallets. A URL only prefills the amount.",
+  "userStoppedAgentTest": true
+}

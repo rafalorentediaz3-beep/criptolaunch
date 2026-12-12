@@ -12,13 +12,13 @@ export const metadata: Metadata = {
   // Absolute base for OG/Twitter image URLs (per-token cards live under
   // /token/[address]/opengraph-image). Override via NEXT_PUBLIC_SITE_URL.
   metadataBase: new URL(SITE_URL),
-  title: "Futboleros Cabezones | Minijuegos para retar a tus amigos",
-  description: "Entra a la cancha, juega minijuegos rápidos y reta a tus amigos.",
+  title: "Football Heads | Online Games",
+  description: "Football Heads with public rooms. Play online, against the CPU or with a friend, for equal SOL stakes or for free.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b121a",
-  colorScheme: "dark",
+  themeColor: "#f4f7f5",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -26,14 +26,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   // client at build. Prod-only so localhost / dev traffic never hits analytics.
   const gaId = process.env.NEXT_PUBLIC_GA_ID;
   return (
-    <html lang="es">
+    <html lang="en">
       <body>
-        {/* Ambient screen-glow: a single faint, neutral top light for terminal
-            depth. No warm tint — brand color is reserved for accents. */}
-        <div
-          aria-hidden
-          className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_70%_45%_at_50%_-8%,rgba(255,255,255,0.03),transparent_70%)]"
-        />
         {process.env.NODE_ENV === "production" && gaId && (
           <>
             <Script
@@ -49,7 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SearchProvider>
             <div className="flex min-h-screen flex-col">
               <Header />
-              <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+              <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6 sm:py-6">
                 {children}
               </main>
               <Footer />

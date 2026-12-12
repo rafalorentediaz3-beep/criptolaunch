@@ -1,0 +1,42 @@
+{
+  "status": "deployed-verified",
+  "budgetMaximumUSD": 10,
+  "cluster": "mainnet-beta",
+  "programId": "8gbAH18mKiaQwghgDNXDXLKadL3ZiYBbF4ianpftQtn3",
+  "deployerPublicKey": "2p5hSHE2dsU1mURatBWWWjUUAADTFA946qJ1kBXFpHAz",
+  "upgradeAuthorityPublicKey": "2p5hSHE2dsU1mURatBWWWjUUAADTFA946qJ1kBXFpHAz",
+  "deploymentSigner": "external-wallet",
+  "binaryPath": "target/compact/cabezones_escrow_compact.so",
+  "binaryBytes": 14736,
+  "binarySha256": "d0e3e36c8042a788d59e2c1d79952be2b2b5d7faadf219d2b99ee64ad6da957b",
+  "rentQuoteDate": "2026-11-14",
+  "programDataRentLamports": 75737720,
+  "programAccountRentLamports": 833120,
+  "rentTotalLamports": 76570840,
+  "commissionBasisPoints": 400,
+  "commissionRecipient": "52Ke8gokk8pyBn2irSzTdC7tAtepD8onfw9QLg2KiWyH",
+  "commissionCollectedOnDeposit": true,
+  "commissionRefundable": false,
+  "networkFeePayer": "players",
+  "winnerSignsClaim": true,
+  "feesIncluded": false,
+  "publicChainTransactionsSent": true,
+  "resume": {
+    "bufferPublicKey": "CNjtexvYkYWYfuMo9NxALeRAXMrhTPqsByKQhhxduDYX",
+    "confirmedChunks": 19,
+    "totalChunks": 19,
+    "lastCheckedDate": "2026-11-19",
+    "bufferConsumedByDeployment": true
+  },
+  "validation": {
+    "webAndServerTestsPassed": 54,
+    "localValidatorTestsPassed": 10,
+    "browserIntegrationPassed": true,
+    "typescriptPassed": true,
+    "webBuild": "npm run build -- --webpack",
+    "independentAudit": false
+  },
+  "programDataAddress": "FVgmbJHxtXw2XByBzcXAKzLCSXKUGSWENTZpUAMgtUNg",
+  "deploymentSignature": "5iQfJfAY2gauqcWQanHHay9QC8BocTUzf1z5xidKFvouegJscSqkgsY1EnyRPyZBBYeW7ByksMjZDJ8A5VEqK4tR",
+  "verifiedAt": "2026-11-19T14:56:08.852Z"
+}

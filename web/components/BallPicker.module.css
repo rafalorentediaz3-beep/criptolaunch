@@ -1,0 +1,35 @@
+.trigger { min-width: 0; }
+.thumbnail { width: 48px; height: 54px; flex: none; display: grid; place-items: center; border-radius: 7px; background: #e9f2ec; }
+.ball { display: block; width: 34px; height: 34px; flex: none; }
+.dialog { width: min(760px, calc(100vw - 28px)); }
+.collection { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.16fr); align-items: start; gap: 20px; padding: 18px; }
+.preview { display: grid; justify-items: center; gap: 9px; padding: 14px; border: 1px solid #c9dbce; border-radius: 10px; background: #fff; text-align: center; }
+.preview strong { font-size: 20px; }
+.preview p { margin: 0; color: #334e40; font-size: 14px; line-height: 1.5; }
+.preview small { color: #4a6053; font-size: 12px; }
+.display { width: 100%; display: grid; place-items: center; border-radius: 8px; min-height: 120px; background: radial-gradient(ellipse at 42% 28%, #657b69, #253b31 68%); }
+.display .ball { width: 108px; height: 108px; filter: drop-shadow(0 8px 7px #15261d80); }
+.choices ul { margin: 0; padding: 3px 6px 3px 3px; list-style: none; display: grid; gap: 13px; max-height: min(480px, calc(100dvh - 190px)); overflow: auto; }
+.choices li button, .choices label { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 10px; color: #223b2e; background: #fff; border: 1px solid #c9dbce; border-radius: 8px; text-align: left; font-weight: 650; }
+.choices li button { min-height: 84px; padding: 11px; }
+.choiceBall { display: grid; place-items: center; width: 43px; height: 48px; flex: none; border-radius: 6px; background: #edf4ee; }
+.choiceCopy { min-width: 0; display: grid; gap: 4px; }
+.choiceCopy strong { font-size: 15px; }
+.choiceCopy span { color: #4a6053; font-size: 12px; font-weight: 450; line-height: 1.45; }
+.choices li button:hover { background: #eff7f0; }
+.choices li button[aria-pressed="true"] { border-color: #246d49; background: #e9f5ed; }
+.choices li button svg, .choices input { margin-left: auto; flex: none; }
+.choices label { margin-top: 10px; justify-content: space-between; }
+.choices input { width: 44px; height: 30px; cursor: pointer; }
+@media (max-width: 520px) {
+  .thumbnail { width: 32px; height: 42px; }
+  .thumbnail .ball { width: 29px; height: 29px; }
+  .trigger { gap: 6px; padding-left: 5px; padding-right: 5px; }
+  .trigger > svg { width: 12px; }
+}
+@media (max-width: 520px) {
+  .collection { grid-template-columns: minmax(0, 1fr); }
+  .choices ul { max-height: none; overflow: visible; padding: 0; }
+  .display { min-height: 76px; }
+  .display .ball { width: 73px; height: 73px; }
+}

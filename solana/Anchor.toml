@@ -1,0 +1,21 @@
+[toolchain]
+anchor_version = "1.2.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+cabezones_escrow = "8gbAH18mKiaQwghgDNXDXLKadL3ZiYBbF4ianpftQtn3"
+
+[programs.localnet]
+cabezones_escrow = "8gbAH18mKiaQwghgDNXDXLKadL3ZiYBbF4ianpftQtn3"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "node --test --test-isolation=none tests/escrow.test.mjs tests/payout-flow.test.mjs"
+
+[hooks]
