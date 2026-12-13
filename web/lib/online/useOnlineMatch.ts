@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSolanaWallet } from "@/components/SolanaWalletProvider";
-import { ESCROW_PROGRAM_ID, SOLANA_CLUSTER, matchServerUrl } from "../solana/config";
+import { ESCROW_PROGRAM_ID, SOLANA_CLUSTER, matchServerUrl, type MatchRegion } from "../solana/config";
 import type { Controls } from "../soccer";
 import type { CustomDesign } from "../custom-team";
 import { clubForPlayer } from "../teams";
@@ -13,7 +13,7 @@ import { DECLARATION_VERSION, validOnlineDeclaration, type EligibilityDeclaratio
 type Operation = Extract<ClientMessage, { requestId: string }>;
 type OperationReply = Extract<ServerMessage, {type: "transaction" | "play_stake_offer" | "play_stake_submitted"}>;
 
-export function useOnlineMatch() {
+export function useOnlineMatch(region: MatchRegion | undefined) {
   const wallet = useSolanaWallet();
   const walletRef = useRef(wallet); walletRef.current = wallet;
   const socketRef = useRef<WebSocket | null>(null);
@@ -49,12 +49,13 @@ export function useOnlineMatch() {
     socketRef.current.send(JSON.stringify(message));
   }, []);
   useEffect(() => {
+    if (!region) return;
     latestRoom.current = null;
     setRoom(null); setChat(null); setRooms([]); setAuthenticated(false); setEligibility(null); setDeclaringEligibility(false); authenticatedRef.current = false; setError(""); setConfig(null); sequence.current = 0;
     setGoalTotal(null);
     const address = wallet.account?.address;
     let endpoint: string;
-    try { endpoint = matchServerUrl(); } catch (cause) { setError((cause as Error).message); return; }
+    try { endpoint = matchServerUrl(region); } catch (cause) { setError((cause as Error).message); return; }
     if (!endpoint) { setStatus("unconfigured"); return; }
     const storageKey = `cabezones-session:${endpoint}:${address}`;
     const token = () => { try { return sessionStorage.getItem(storageKey); } catch { return null; } };
@@ -151,7 +152,7 @@ export function useOnlineMatch() {
       }
       socketRef.current?.close(); socketRef.current = null;
     };
-  }, [wallet.account?.address]);
+  }, [region, wallet.account?.address, failOperation]);
 
   function authenticate() {
     if (!wallet.account) return;

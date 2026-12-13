@@ -7,7 +7,7 @@ import { useOnlineMatch } from "@/lib/online/useOnlineMatch";
 import { PLAYERS_API, playersRequest } from "@/lib/online/players-client";
 import type { PlayerDirectory } from "@/lib/online/players";
 import { parseSol, formatSol, formatSolDisplay } from "@/lib/solana/amounts";
-import { ESCROW_PROGRAM_ID, PLAY_BALANCE_ENABLED, SOLANA_CLUSTER, SOLANA_RPC_URL, explorerUrl } from "@/lib/solana/config";
+import { ESCROW_PROGRAM_ID, EUROPE_MATCH_AVAILABLE, PLAY_BALANCE_ENABLED, SOLANA_CLUSTER, SOLANA_RPC_URL, explorerUrl, matchRegion, type MatchRegion } from "@/lib/solana/config";
 import { escrowAddress, readEscrow } from "@/lib/solana/escrow";
 import { useSolanaWallet } from "./SolanaWalletProvider";
 import { SolanaWalletButton } from "./SolanaWalletButton";
@@ -20,6 +20,7 @@ import { RoomChat } from "./RoomChat";
 import { RoomStakeProposal } from "./RoomStakeProposal";
 import { MatchResultReceipt } from "./MatchResultReceipt";
 import { clubForPlayer } from "@/lib/teams";
+import { REGULATION_SECONDS } from "@/lib/soccer";
 import type { CustomDesign } from "@/lib/custom-team";
 import { browserPlayKey } from "@/lib/solana/play-key";
 import { verifyPlayStakeOffer } from "@/lib/solana/play-balance";
@@ -37,7 +38,8 @@ function RoomTimeLeft({ expiresAt }: { expiresAt: number }) {
 }
 
 export function OnlineLobby({ team, custom, ballColor, onWagerActive }: { team: number; custom?: CustomDesign; ballColor?: string; onWagerActive?: (active: boolean) => void }) {
-  const online = useOnlineMatch();
+  const [region, setRegion] = useState<MatchRegion>();
+  const online = useOnlineMatch(region);
   const clubIndex = clubForPlayer(team);
   const wallet = useSolanaWallet();
   const { refreshDeposits } = wallet;
@@ -111,7 +113,12 @@ export function OnlineLobby({ team, custom, ballColor, onWagerActive }: { team: 
     window.addEventListener("beforeunload", beforeUnload);
     return () => window.removeEventListener("beforeunload", beforeUnload);
   }, [activeWager, onWagerActive]);
-  useEffect(() => { setCode((new URLSearchParams(window.location.search).get("room") || new URLSearchParams(window.location.search).get("sala"))?.toUpperCase() || ""); }, []);
+  useEffect(() => {
+    const search = window.location.search;
+    const params = new URLSearchParams(search);
+    setRegion(matchRegion(search));
+    setCode((params.get("room") || params.get("sala"))?.toUpperCase() || "");
+  }, []);
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requested = params.get("stake");
@@ -225,6 +232,7 @@ export function OnlineLobby({ team, custom, ballColor, onWagerActive }: { team: 
   async function share() {
     if (!room) return;
     const url = new URL(window.location.origin); url.searchParams.set("room", room.code);
+    if (region === "eu") url.searchParams.set("region", "eu");
     try { await navigator.clipboard.writeText(url.toString()); setNotice("Invite link copied."); }
     catch { setNotice(`Share code ${room.code} with your opponent.`); }
   }
@@ -338,7 +346,11 @@ export function OnlineLobby({ team, custom, ballColor, onWagerActive }: { team: 
     <aside className="online-sidebar" id="online-access">
       {room?.chatOpen && online.authenticated && <RoomChat key={room.code} messages={online.chat} side={online.side}
         onSend={message => act(() => online.sendChat(room.code, message))} />}
-      <div className="entry-panel"><div className="entry-heading"><h2>{showRoomForm ? challengeGuest ? "Join challenge" : "Create a game" : "Your room"}</h2><span>60 s</span></div>
+      <div className="entry-panel"><div className="entry-heading"><h2>{showRoomForm ? challengeGuest ? "Join challenge" : "Create a game" : "Your room"}</h2><span>{REGULATION_SECONDS} s</span></div>
+      {EUROPE_MATCH_AVAILABLE && region && <p className="entry-hint">Match server <strong>{region === "eu" ? "Europe · Frankfurt" : "US East · Virginia"}</strong>
+        {showRoomForm && !challengeId && <> · <a className="text-action" href={region === "eu" ? "/#play" : "/?region=eu#play"}>{region === "eu" ? "Switch to US East" : "Switch to Europe"}</a></>}
+      </p>}
+      {region === "eu" && showRoomForm && withStake && <p className="entry-hint">Claim prizes in your wallet. Europe matches have separate standings and do not count toward weekly rewards.</p>}
       {online.authenticated && online.goalTotal !== null && <p className="entry-hint">Your online goals <strong>{online.goalTotal}</strong></p>}
       {room && (!terminal || room.rematchOpen) && room.phase !== "settling" && Number.isFinite(room.expiresAt) && <RoomTimeLeft expiresAt={room.expiresAt} />}
       {showRoomForm && challengeId && <p className="entry-hint">Accepted challenge · <strong>{formatSolDisplay(previewStake)} SOL</strong> per player</p>}

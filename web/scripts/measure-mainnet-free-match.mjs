@@ -6,7 +6,10 @@ import WebSocket from "ws";
 
 // Two temporary test identities, a zero-stake room, and no wallet transactions.
 assert.ok(process.argv.includes("--production-free-match"), "Pass --production-free-match to create a free test room.");
-const endpoint = "wss://football-heads-matches.onrender.com/socket";
+const region = process.argv.includes("--europe") ? "europe" : "us-east";
+const endpoint = region === "europe"
+  ? "wss://football-heads-matches-eu.onrender.com/socket"
+  : "wss://football-heads-matches.onrender.com/socket";
 const origin = "https://criptolaunch.vercel.app";
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 const clients = [];
@@ -43,6 +46,7 @@ async function connect() {
   }
   const { message: hello } = await wait("hello");
   assert.equal(hello.config.cluster, "mainnet-beta");
+  if (process.argv.includes("--require-wagers")) assert.equal(hello.config.wagersEnabled, true);
   const { input } = await request({ type: "challenge", address }, "challenge");
   const bytes = createSignInMessage(input);
   const key = createPrivateKey({
@@ -94,7 +98,7 @@ try {
   }
   await host.request({ type: "leave" }, "room", m => m.room.code === code && m.room.phase === "finished");
   code = null;
-  console.log(JSON.stringify({ stake: 0, localPlayer: summary(own), otherPlayer: summary(opponent) }));
+  console.log(JSON.stringify({ region, stake: 0, localPlayer: summary(own), otherPlayer: summary(opponent) }));
 } finally {
   clearInterval(heartbeat);
   if (code && host) {

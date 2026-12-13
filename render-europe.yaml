@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: football-heads-matches-eu
+    runtime: node
+    region: frankfurt
+    plan: 0.5c-512mb
+    autoDeployTrigger: "off"
+    buildCommand: npm --prefix web ci --legacy-peer-deps --omit=dev --ignore-scripts --no-audit --no-fund
+    startCommand: node web/server/europe.ts
+    healthCheckPath: /health
+    disk:
+      name: football-heads-eu-matches
+      mountPath: /var/data/football-heads
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "24.19.0"
+      - key: ALLOWED_ORIGINS
+        value: https://criptolaunch.vercel.app
+      - key: SOLANA_CLUSTER
+        value: mainnet-beta
+      - key: SOLANA_ESCROW_PROGRAM_ID
+        value: 8gbAH18mKiaQwghgDNXDXLKadL3ZiYBbF4ianpftQtn3
+      - key: ELIGIBILITY_MODE
+        value: declaration
+      - key: MAINNET_WAGERS_ENABLED
+        value: "true"
+      - key: EUROPE_REFEREE_SEED
+        generateValue: true

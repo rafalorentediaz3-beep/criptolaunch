@@ -7,8 +7,18 @@ export const PLAY_BALANCE_ENABLED = process.env.NEXT_PUBLIC_SOLANA_PLAY_BALANCE_
 export const SOLANA_RPC_URL = process.env.NEXT_PUBLIC_SOLANA_RPC_URL || (SOLANA_CLUSTER === "mainnet-beta"
   ? "https://api.mainnet-beta.solana.com" : SOLANA_CLUSTER === "localnet" ? "http://127.0.0.1:8899" : "https://api.devnet.solana.com");
 
-export function matchServerUrl(): string {
-  const configured = process.env.NEXT_PUBLIC_MATCH_SERVER_URL;
+export type MatchRegion = "us" | "eu";
+const europeMatchServer = process.env.NEXT_PUBLIC_MATCH_SERVER_EU_URL;
+export const EUROPE_MATCH_AVAILABLE = SOLANA_CLUSTER === "mainnet-beta" && !!europeMatchServer;
+
+export function matchRegion(search: string): MatchRegion {
+  const query = new URLSearchParams(search);
+  return EUROPE_MATCH_AVAILABLE && query.get("region") === "eu" && !query.has("challenge") ? "eu" : "us";
+}
+
+export function matchServerUrl(region: MatchRegion = "us"): string {
+  const configured = region === "eu" ? europeMatchServer : process.env.NEXT_PUBLIC_MATCH_SERVER_URL;
+  if (region === "eu" && !configured) return "";
   if (configured) {
     const url = new URL(configured);
     if (url.protocol !== "wss:" && !(url.protocol === "ws:" && ["localhost", "127.0.0.1"].includes(url.hostname))) {
