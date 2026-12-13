@@ -7,10 +7,38 @@ import { createSignInMessage } from "@solana/wallet-standard-util";
 import { WebSocket } from "ws";
 import { startMatchServer } from "./index.ts";
 import { MatchJournal } from "./journal.ts";
+import { createMatchDelivery } from "./match-transport.ts";
 import { fakeChain } from "./engine.test.mjs";
 import { DECLARATION_VERSION } from "../lib/online/eligibility.ts";
 
 const origin = "http://127.0.0.1:3107";
+test("local frames bypass PostgreSQL but cannot overtake a pending room transition", async () => {
+  const calls = [];
+  let release;
+  const saved = new Promise(resolve => { release = resolve; });
+  const local = {
+    hasPeer: peer => ["a", "b"].includes(peer),
+    deliver(packet, snapshot) {
+      if (!this.hasPeer(packet.peer)) return false;
+      calls.push([packet.peer, snapshot ? "frame" : "event"]);
+      return true;
+    },
+  };
+  const delivery = createMatchDelivery(local, () => saved,
+    async packet => { calls.push([packet.peer, "relay"]); },
+    () => { calls.push(["failure"]); });
+
+  delivery.send({ peer: "a" });
+  delivery.send({ peer: "a" }, true);
+  delivery.send({ peer: "b" }, true);
+  delivery.send({ peer: "remote" }, true);
+  assert.deepEqual(calls, [["b", "frame"]]);
+  release();
+  await delivery.drain();
+  delivery.send({ peer: "a" }, true);
+  assert.deepEqual(calls, [["b", "frame"], ["a", "event"], ["remote", "relay"], ["a", "frame"]]);
+});
+
 function receive(socket, type, predicate = () => true) {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => { socket.off("message", handler); reject(new Error(`Missing message: ${type}`)); }, 5000);

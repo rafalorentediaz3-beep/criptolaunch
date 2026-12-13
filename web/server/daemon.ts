@@ -2,10 +2,11 @@ import { createServer } from "node:http";
 import { randomUUID } from "node:crypto";
 import { createMatchChain } from "./chain.ts";
 import { MatchEngine } from "./engine.ts";
-import { COMMAND_CHANNEL, INPUT_CHANNEL, EVENT_CHANNEL, LOBBY_CHANNEL, PostgresJournal, database, sessionDatabase, ensureSchema, publish, type PeerCommand } from "./postgres.ts";
+import { COMMAND_CHANNEL, INPUT_CHANNEL, EVENT_CHANNEL, LOBBY_CHANNEL, PostgresJournal, database, sessionDatabase, ensureSchema, publish, type EventPacket, type PeerCommand } from "./postgres.ts";
 import { validControls, validPlayStakeOperation, validRoomAction } from "../lib/online/protocol.ts";
 import { declarationEligible } from "./eligibility.ts";
 import { attachMatchWebSockets } from "./match-websocket.ts";
+import { createMatchDelivery, type MatchInput } from "./match-transport.ts";
 import { accrueClosedPlayerRewardDays } from "./reward-claims.ts";
 import { accrueInstantPlayerRewards } from "./reward-deposits.ts";
 import { playerRoomReservation } from "./players.ts";
@@ -15,10 +16,16 @@ const sessions = sessionDatabase();
 await ensureSchema(pool);
 const lease = await sessions.connect();
 let stopping = false, draining = false, healthyAt = Date.now();
+let localInput: ((packet: MatchInput) => boolean) | undefined;
 // Standby is healthy once PostgreSQL is reachable. This lets Vercel complete
 // a rolling deployment and stop the old leader before we acquire its lease.
-const health = createServer((_request, response) => { response.statusCode = !stopping && Date.now() - healthyAt < 15_000 ? 200 : 503; response.end(); });
-const closeWebSockets = process.env.MATCH_GATEWAY_ENABLED === "true" ? attachMatchWebSockets(health) : undefined;
+const health = createServer((_request, response) => {
+  response.statusCode = !stopping && Date.now() - healthyAt < 15_000 ? 200 : 503;
+  response.setHeader("X-Match-Transport", localInput && matchSockets && !stopping ? "direct" : "relay");
+  response.end();
+});
+const matchSockets = process.env.MATCH_GATEWAY_ENABLED === "true"
+  ? attachMatchWebSockets(health, packet => localInput?.(packet) ?? false) : undefined;
 health.listen(Number(process.env.PORT || 8788), process.env.HOST || "0.0.0.0");
 // One PostgreSQL session lock elects one authoritative engine, including during rollouts.
 while (!(await lease.query("SELECT pg_try_advisory_lock(1852730995, 20261113) AS acquired")).rows[0].acquired) {
@@ -31,15 +38,20 @@ const chain = await createMatchChain();
 await pool.query("UPDATE cabezones.runtime SET config=$2,heartbeat=$3 WHERE singleton=true AND owner=$1", [owner, JSON.stringify(chain.config), Date.now()]);
 const engine = new MatchEngine(chain, journal);
 const peers = new Map<string, { id: string; seen: number; peer: Parameters<MatchEngine["attach"]>[1] }>();
-let outgoing = Promise.resolve();
-const deliver = (peer: string, message: unknown) => {
+const delivery = createMatchDelivery(
+  matchSockets,
+  () => journal.flush(),
+  packet => publish(pool, EVENT_CHANNEL, packet),
+  () => { healthyAt = 0; },
+);
+const deliver = (peer: string, event: Omit<EventPacket, "peer">, snapshot = false) => {
   // Public listings travel as a shared DB snapshot, never inside the 8KB notify payload.
-  if ((message as { message?: { type?: string } }).message?.type === "lobby") return;
-  outgoing = outgoing.then(async () => { await journal.flush(); await publish(pool, EVENT_CHANNEL, { peer, ...message as object }); }).catch(() => { healthyAt = 0; });
+  if (event.message?.type === "lobby") return;
+  delivery.send({ peer, ...event }, snapshot);
 };
 
 engine.onLobby = () => {
-  outgoing = outgoing.then(async () => { await journal.flush(); await publish(pool, LOBBY_CHANNEL, { changed: true }); }).catch(() => { healthyAt = 0; });
+  delivery.enqueue(async () => { await journal.flush(); await publish(pool, LOBBY_CHANNEL, { changed: true }); });
 };
 
 async function drain() {
@@ -56,7 +68,10 @@ async function drain() {
         } else if (current === record.peer) {
           if (record.body.type === "attach") {
             if (existing && existing.id !== record.peer) deliver(existing.id, { kick: true });
-            const peer = { origin: record.origin, send: (message: Parameters<Parameters<MatchEngine["attach"]>[1]["send"]>[0]) => deliver(record.peer, { message }) };
+            const peer: Parameters<MatchEngine["attach"]>[1] = {
+              origin: record.origin,
+              send: (message, snapshot) => deliver(record.peer, { message }, snapshot),
+            };
             peers.set(record.address, { id: record.peer, seen: Date.now(), peer }); engine.attach(record.address, peer);
           } else if (existing?.id === record.peer) {
             existing.seen = Date.now();
@@ -100,22 +115,27 @@ async function drain() {
   } catch { healthyAt = 0; }
   finally { draining = false; }
 }
+function receiveInput(value: MatchInput) {
+  if (stopping || journal.failure) return false;
+  const peer = peers.get(value.address);
+  if (!peer || peer.id !== value.peer) return false;
+  peer.seen = Date.now();
+  if (typeof value.sequence === "number" && validControls(value.controls)) engine.input(value.address, value.sequence, value.controls);
+  return true;
+}
 lease.on("notification", (notification) => {
   if (stopping) return;
   if (notification.channel === COMMAND_CHANNEL) { void drain(); return; }
   if (notification.channel !== INPUT_CHANNEL || !notification.payload) return;
   try {
-    const value = JSON.parse(notification.payload);
-    const peer = peers.get(value.address);
-    if (!peer || peer.id !== value.peer) return;
-    peer.seen = Date.now();
-    if (value.controls && validControls(value.controls)) engine.input(value.address, value.sequence, value.controls);
+    receiveInput(JSON.parse(notification.payload));
   } catch { /* Ignore malformed/unowned internal input packets. */ }
 });
 lease.on("error", () => { healthyAt = 0; void stop(1); });
 lease.on("end", () => { if (!stopping) { healthyAt = 0; void stop(1); } });
 await lease.query(`LISTEN ${COMMAND_CHANNEL}`);
 await lease.query(`LISTEN ${INPUT_CHANNEL}`);
+localInput = receiveInput;
 const ticker = setInterval(() => { if (!stopping) { engine.tick(); if (journal.failure) void stop(1); } }, 1000 / 120);
 const polling = setInterval(() => { void drain(); }, 500);
 const heartbeat = setInterval(() => {
@@ -158,12 +178,12 @@ const rewardTicker = setInterval(accrueRewards, 5_000);
 accrueRewards();
 async function stop(code: number) {
   if (stopping) return; stopping = true;
-  closeWebSockets?.();
+  matchSockets?.close();
   clearInterval(ticker); clearInterval(polling); clearInterval(heartbeat); clearInterval(pruning);
   clearInterval(rewardTicker);
   try {
     for (const room of engine.rooms.values()) journal.save(room.code, room);
-    await journal.flush(); await outgoing; await creditingRewards;
+    await journal.flush(); await delivery.drain(); await creditingRewards;
     await lease.query("SELECT pg_advisory_unlock(1852730995, 20261113)");
   } catch { /* A lost lease must never be reacquired by this process. */ }
   lease.release(true); await sessions.end(); await pool.end(); health.close(); process.exit(code);

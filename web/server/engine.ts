@@ -20,7 +20,7 @@ type Room = RoomView & {
   closed?: boolean; chat?: RoomChatMessage[]; pastStakes?: RecordedStake[];
   challengeId?: string; challengeGuest?: string;
 };
-type Peer = { send: (message: ServerMessage) => void; origin: string };
+type Peer = { send: (message: ServerMessage, snapshot?: boolean) => void; origin: string };
 const GRACE = 30_000;
 const ROOM_LIFETIME = 60 * 60_000;
 const terminal = (room: Room) => room.phase === "finished" || room.phase === "cancelled";
@@ -124,14 +124,14 @@ export class MatchEngine {
       .map((room) => ({ code: room.code, host: room.host, stake: room.stake, team: room.hostTeam, ...(room.challengeId && { challenge: true as const }) }));
   }
   broadcastLobby() { const message: ServerMessage = { type: "lobby", rooms: this.lobby() }; for (const peer of this.peers.values()) peer.send(message); this.onLobby?.(message.rooms); }
-  broadcastRoom(room: Room, only?: string) {
+  broadcastRoom(room: Room, only?: string, snapshot = false) {
     const { code, phase, host, guest, stake, funded, ready, expiresAt, connected, ticket, countdown, overtime, reconnectUntil, winner, reason, settlementSignature, settlementError, resultHash, game } = room;
     const view: RoomView = { code, phase, host, guest, stake, funded, ready, expiresAt, connected, ticket, countdown, overtime, reconnectUntil, winner, reason, settlementSignature, settlementError, resultHash, game,
       endedAt: room.endedAt, roomNetLamports: roomNetLamports(room),
       round: room.round ?? 1, termsRevision: room.termsRevision ?? 0, rematchOpen: this.rematchOpen(room),
       chatOpen: !!guest && !room.closed && phase !== "cancelled" && this.now() < expiresAt };
-    if (!only || only === host) this.peers.get(host)?.send({ type: "room", room: view, side: 0 });
-    if (guest && (!only || only === guest)) this.peers.get(guest)?.send({ type: "room", room: view, side: 1 });
+    if (!only || only === host) this.peers.get(host)?.send({ type: "room", room: view, side: 0 }, snapshot);
+    if (guest && (!only || only === guest)) this.peers.get(guest)?.send({ type: "room", room: view, side: 1 }, snapshot);
   }
   private closeResult(room: Room) {
     room.closed = true;
@@ -419,9 +419,14 @@ export class MatchEngine {
       this.accumulator -= 1 / 120;
     }
     for (const room of this.rooms.values()) {
+      let started = false;
       if (room.phase === "countdown") {
         room.countdown = Math.max(0, Math.ceil((room.countdownUntil - now) / 1000));
-        if (room.countdown === 0) { room.phase = "playing"; room.initial = structuredClone(room.game); this.journal.save(room.code, room); }
+        if (room.countdown === 0) {
+          room.phase = "playing"; room.initial = structuredClone(room.game); this.journal.save(room.code, room);
+          this.broadcastRoom(room);
+          started = true;
+        }
       }
       if (["playing", "countdown"].includes(room.phase)) {
         const expired = room.reconnectUntil.map((deadline) => deadline !== null && now >= deadline);
@@ -430,7 +435,9 @@ export class MatchEngine {
       }
       if ((room.phase === "waiting" || room.phase === "ready") && room.reconnectUntil.some(deadline => deadline !== null && now >= deadline)) this.finish(room, null, "disconnect-before-start");
       if (now - this.lastFunding >= 2000) { if (room.phase === "funding") void this.funding(room); if (room.phase === "settling") void this.settle(room); }
-      if (now - this.lastBroadcast >= 50 && ["playing", "countdown", "settling"].includes(room.phase)) this.broadcastRoom(room);
+      if (!started && now - this.lastBroadcast >= 50 && ["playing", "countdown", "settling"].includes(room.phase)) {
+        this.broadcastRoom(room, undefined, room.phase === "playing");
+      }
       if (now - this.lastSave >= 1000 && !terminal(room)) this.journal.save(room.code, room);
     }
     if (now - this.lastBroadcast >= 50) this.lastBroadcast = now;

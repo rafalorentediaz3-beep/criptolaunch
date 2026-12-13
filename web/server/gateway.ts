@@ -10,8 +10,10 @@ import { currentDeclaration, saveDeclaration } from "./eligibility.ts";
 import { goalsForWallet } from "./goal-leaderboard.ts";
 import { CUSTOM_TEAM_ID, parseCustomDesign } from "../lib/custom-team.ts";
 import { isPlayerChallengeId } from "../lib/online/players.ts";
+import type { MatchInput } from "./match-transport.ts";
 
 export interface GatewaySocket {
+  readonly bufferedAmount?: number;
   send(value: string): unknown;
   close(code?: number, reason?: string): unknown;
   on(event: "message" | "close" | "error", callback: (data?: unknown) => void): unknown;
@@ -40,19 +42,7 @@ class Gateway {
       if (notification.channel !== EVENT_CHANNEL || !notification.payload) return;
       try {
         const packet: EventPacket = JSON.parse(notification.payload);
-        const client = this.clients.get(packet.peer);
-        if (!client || client.closed) return;
-        if (packet.kick) client.socket.close(4001, "Signed in on another tab");
-        else if (packet.message) {
-          this.send(client, packet.message);
-          if (packet.message.type === "room") {
-            const { resultHash, reason } = packet.message.room;
-            if (resultHash && (reason === "score" || reason === "golden-goal") && client.goalResult !== resultHash) {
-              client.goalResult = resultHash;
-              void this.sendGoalTotal(client);
-            }
-          }
-        }
+        this.deliver(packet);
       } catch { /* Never process arbitrary channels or unowned peer events. */ }
     });
     this.listener.on("error", () => this.fail());
@@ -69,6 +59,25 @@ class Gateway {
     this.listener?.release(true); void this.sessions.end(); void this.pool.end();
   }
   send(client: Client, message: ServerMessage) { if (!client.closed) { try { client.socket.send(JSON.stringify(message)); } catch { client.closed = true; } } }
+  hasPeer(peer: string) { return !this.dead && this.clients.get(peer)?.closed === false; }
+  deliver(packet: EventPacket, snapshot = false) {
+    const client = this.clients.get(packet.peer);
+    if (this.dead || !client || client.closed) return false;
+    // Let old frames drain before sending a fresh one to a slow socket.
+    if (snapshot && (client.socket.bufferedAmount ?? 0) > 16_384) return true;
+    if (packet.kick) client.socket.close(4001, "Signed in on another tab");
+    else if (packet.message) {
+      this.send(client, packet.message);
+      if (packet.message.type === "room") {
+        const { resultHash, reason } = packet.message.room;
+        if (resultHash && (reason === "score" || reason === "golden-goal") && client.goalResult !== resultHash) {
+          client.goalResult = resultHash;
+          void this.sendGoalTotal(client);
+        }
+      }
+    }
+    return true;
+  }
   private async sendGoalTotal(client: Client) {
     try {
       const address = client.address;
@@ -110,11 +119,15 @@ class Gateway {
       this.auth.prune();
     } catch { this.fail(); }
   }
-  async accept(socket: GatewaySocket, origin: string) {
+  async accept(socket: GatewaySocket, origin: string, localInput?: (packet: MatchInput) => boolean) {
     const client: Client = { id: randomUUID(), address: "", origin, socket, seen: Date.now(), closed: false, owner: null, session: "", expires: 0 };
     this.clients.set(client.id, client);
     let queued = Promise.resolve(), tokens = 120, refill = Date.now(), creates: number[] = [];
     const lastRoomAction = { room_message: 0, propose_stake: 0 };
+    async function forwardInput(pool: Gateway["pool"], fields: Pick<MatchInput, "sequence" | "controls"> = {}) {
+      const packet: MatchInput = { peer: client.id, address: client.address, ...fields };
+      if (!localInput?.(packet)) await publish(pool, INPUT_CHANNEL, packet);
+    }
     this.send(client, { type: "hello", config: await this.config() });
     const authorize = async (address: string, token: string, fresh: boolean, existingExpiry?: number) => {
       const expires = fresh ? Date.now() + 3_600_000 : existingExpiry!;
@@ -155,7 +168,7 @@ class Gateway {
         if (message.type === "ping" && typeof message.sentAt === "number") {
           if (client.address && Date.now() >= client.expires) { socket.close(4003, "Session expired"); return; }
           this.send(client, { type: "pong", sentAt: message.sentAt });
-          if (client.address) await publish(this.pool, INPUT_CHANNEL, { peer: client.id, address: client.address });
+          if (client.address) await forwardInput(this.pool);
           return;
         }
         if (!client.address) throw new Error("Sign in with your wallet to play online.");
@@ -169,7 +182,7 @@ class Gateway {
           socket.close(1000, "Wallet disconnected"); return;
         }
         if (message.type === "input" && validControls(message.controls) && Number.isSafeInteger(message.sequence)) {
-          await publish(this.pool, INPUT_CHANNEL, { peer: client.id, address: client.address, sequence: message.sequence, controls: message.controls }); return;
+          await forwardInput(this.pool, { sequence: message.sequence, controls: message.controls }); return;
         }
         if ((message.type === "create" || message.type === "join" || message.type === "ready" || message.type === "propose_stake" || message.type === "prepare_deposit" || validPlayStakeOperation(message))
           && !await currentDeclaration(this.pool, client.session, client.address, origin)) throw new Error("Confirm you are 18 or older before creating or joining any online room.");
