@@ -27,6 +27,8 @@ test("European deposits and goals join the global totals once, even after a sync
   const now = Date.now();
   const code = "123456ABCDEF";
   const ticket = { host, guest, cluster: "mainnet-beta", stake: "10000000", matchId: "a".repeat(64) };
+  await publishEuropeRecords({ connect: async () => ({ query: db.query.bind(db), release: () => {} }) }, [], now);
+  assert.equal((await db.query("SELECT COUNT(*)::int AS rooms FROM cabezones.rooms")).rows[0].rooms, 0);
   await db.query("INSERT INTO cabezones.rooms VALUES ('existing-us',$1,$2)", [
     JSON.stringify({ ticket: { ...ticket, matchId: "b".repeat(64) }, funded: [true, false], fundedAt: [now, null], createdAt: now }),
     now,

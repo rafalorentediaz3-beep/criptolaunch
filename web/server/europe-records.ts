@@ -1,4 +1,4 @@
-import { createPublicKey, verify } from "node:crypto";
+import { createPublicKey, randomUUID, verify } from "node:crypto";
 import type { Pool } from "pg";
 import { MAX_STAKE_LAMPORTS } from "../lib/solana/amounts.ts";
 
@@ -50,8 +50,19 @@ export function readEuropeRecords(value: unknown, now = Date.now()): EuropeRecor
 
 export async function publishEuropeRecords(pool: Pool, records: EuropeRecord[], now = Date.now()) {
   if (!records.length) {
-    const { rows } = await pool.query("SELECT has_table_privilege('cabezones.rooms', 'INSERT') AS writable");
-    if (!rows[0]?.writable) throw new Error("Match record storage is unavailable.");
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      await client.query(`INSERT INTO cabezones.rooms(code,data,updated)
+        VALUES($1,$2,$3) ON CONFLICT(code) DO NOTHING`, [
+        `eu-probe:${randomUUID()}`, JSON.stringify({ recordKind: "europe-probe" }), now,
+      ]);
+      await client.query("ROLLBACK");
+    } catch (error) {
+      client.release(true);
+      throw error;
+    }
+    client.release();
     return;
   }
   const rows = records.map(record => ({
