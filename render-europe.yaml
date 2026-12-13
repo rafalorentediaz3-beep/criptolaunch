@@ -25,5 +25,12 @@ services:
         value: declaration
       - key: MAINNET_WAGERS_ENABLED
         value: "true"
+      - key: MAINNET_AUTOMATIC_SETTLEMENT_ENABLED
+        value: "true"
+      - key: AUTOMATIC_SETTLEMENT_PAYER_KEYPAIR
+        fromService:
+          name: football-heads-matches
+          type: web
+          envVarKey: AUTOMATIC_SETTLEMENT_PAYER_KEYPAIR
       - key: EUROPE_REFEREE_SEED
         generateValue: true

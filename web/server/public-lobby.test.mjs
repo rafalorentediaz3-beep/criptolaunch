@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { generateKeyPairSync, sign } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { PGlite } from "@electric-sql/pglite";
 import { Keypair, PublicKey, SystemInstruction, SystemProgram, TransactionMessage, VersionedTransaction } from "@solana/web3.js";
@@ -12,6 +13,49 @@ import { accrueClosedPlayerRewardDays, creditRewardDay, recordTreasuryRewardRece
 import roster from "../lib/online/creator-roster.json" with { type: "json" };
 import { accrueInstantPlayerRewards } from "./reward-deposits.ts";
 import { prepareRewardTransfer } from "./reward-transfers.ts";
+import { publishEuropeRecords, readEuropeRecords, verifyEuropeRecords } from "./europe-records.ts";
+import { EuropeJournal } from "./europe-journal.ts";
+
+test("European deposits and goals join the global totals once, even after a sync retry", async t => {
+  const db = await PGlite.create(); t.after(() => db.close());
+  const journal = new EuropeJournal(":memory:"); t.after(() => journal.close());
+  await db.exec(`CREATE SCHEMA cabezones;
+    CREATE TABLE cabezones.rooms(code text PRIMARY KEY, data jsonb, updated bigint);
+    CREATE TABLE cabezones.runtime(singleton boolean PRIMARY KEY, heartbeat bigint);`);
+  const host = Keypair.generate().publicKey.toBase58();
+  const guest = Keypair.generate().publicKey.toBase58();
+  const now = Date.now();
+  const code = "123456ABCDEF";
+  const ticket = { host, guest, cluster: "mainnet-beta", stake: "10000000", matchId: "a".repeat(64) };
+  await db.query("INSERT INTO cabezones.rooms VALUES ('existing-us',$1,$2)", [
+    JSON.stringify({ ticket: { ...ticket, matchId: "b".repeat(64) }, funded: [true, false], fundedAt: [now, null], createdAt: now }),
+    now,
+  ]);
+  journal.save(code, { ticket, funded: [true, false], fundedAt: [now, null] });
+  journal.save(code, { ticket, funded: [true, true], fundedAt: [now, now] }, {
+    round: 1, result: { recordKind: "online-goal-result", host, guest, score: [3, 1], endedAt: now },
+  });
+  const { privateKey, publicKey } = generateKeyPairSync("ed25519");
+  const key = publicKey.export({ format: "der", type: "spki" }).subarray(-32).toString("hex");
+  const sync = async batch => {
+    assert.equal(batch.length, 3);
+    const body = Buffer.from(JSON.stringify(batch));
+    const signature = sign(null, body, privateKey).toString("hex");
+    assert.equal(verifyEuropeRecords(body, signature, key), true);
+    assert.equal(verifyEuropeRecords(Buffer.concat([body, Buffer.from(" ")]), signature, key), false);
+    const records = readEuropeRecords(JSON.parse(body.toString()), now);
+    await publishEuropeRecords(db, records, now);
+  };
+  await assert.rejects(journal.sync(async batch => { await sync(batch); throw Error("Response lost"); }), /Response lost/);
+  await journal.sync(sync);
+  await journal.sync(() => assert.fail("Already acknowledged"));
+  const totals = await activityStats(db, now);
+  assert.equal(totals.stakedLamports, "30000000");
+  assert.equal(totals.playerRewards.weeklyStakedLamports, "30000000");
+  assert.equal(totals.matchFeeLamports, "1200000");
+  assert.equal(await goalsForWallet(db, host), "3");
+  assert.equal((await db.query("SELECT COUNT(*)::int AS rooms FROM cabezones.rooms WHERE data->>'recordKind' IS NULL")).rows[0].rooms, 1);
+});
 
 test("public PostgreSQL lobby exposes only current available hosts and fixed stakes", async (t) => {
   const db = await PGlite.create(); t.after(() => db.close());

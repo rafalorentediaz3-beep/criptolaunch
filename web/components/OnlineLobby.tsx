@@ -350,7 +350,6 @@ export function OnlineLobby({ team, custom, ballColor, onWagerActive }: { team: 
       {EUROPE_MATCH_AVAILABLE && region && <p className="entry-hint">Match server <strong>{region === "eu" ? "Europe · Frankfurt" : "US East · Virginia"}</strong>
         {showRoomForm && !challengeId && <> · <a className="text-action" href={region === "eu" ? "/#play" : "/?region=eu#play"}>{region === "eu" ? "Switch to US East" : "Switch to Europe"}</a></>}
       </p>}
-      {region === "eu" && showRoomForm && withStake && <p className="entry-hint">Claim prizes in your wallet. Europe matches have separate standings and do not count toward weekly rewards.</p>}
       {online.authenticated && online.goalTotal !== null && <p className="entry-hint">Your online goals <strong>{online.goalTotal}</strong></p>}
       {room && (!terminal || room.rematchOpen) && room.phase !== "settling" && Number.isFinite(room.expiresAt) && <RoomTimeLeft expiresAt={room.expiresAt} />}
       {showRoomForm && challengeId && <p className="entry-hint">Accepted challenge · <strong>{formatSolDisplay(previewStake)} SOL</strong> per player</p>}

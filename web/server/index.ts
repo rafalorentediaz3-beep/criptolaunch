@@ -9,7 +9,7 @@ import { MatchJournal } from "./journal.ts";
 import { validControls, validPlayStakeOperation, validRoomAction, type ClientMessage, type ServerMessage } from "../lib/online/protocol.ts";
 import { declaration, validOnlineDeclaration, type EligibilityDeclaration } from "../lib/online/eligibility.ts";
 
-export async function startMatchServer(options: { env?: NodeJS.ProcessEnv; chain?: MatchChain; journal?: MatchJournal } = {}) {
+export async function startMatchServer(options: { env?: NodeJS.ProcessEnv; chain?: MatchChain; journal?: MatchJournal; recordPublicKey?: string } = {}) {
   const env = options.env || process.env;
   const allowedOrigins = new Set((env.ALLOWED_ORIGINS || "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3107,http://127.0.0.1:3107").split(",").map((origin) => new URL(origin.trim()).origin));
   const chain = options.chain || await createMatchChain(env);
@@ -28,7 +28,8 @@ export async function startMatchServer(options: { env?: NodeJS.ProcessEnv; chain
     response.setHeader("Cache-Control", "no-store");
     response.setHeader("X-Content-Type-Options", "nosniff");
     if (request.method === "GET" && request.url === "/health") {
-      response.end(JSON.stringify({ ok: true, cluster: chain.config.cluster, wagersEnabled: chain.config.wagersEnabled })); return;
+      response.end(JSON.stringify({ ok: true, cluster: chain.config.cluster, wagersEnabled: chain.config.wagersEnabled,
+        automaticSettlement: chain.config.automaticSettlement ?? false, recordPublicKey: options.recordPublicKey })); return;
     }
     const replayCode = /^\/matches\/([A-F0-9]{12})\/replay$/.exec(request.url || "")?.[1];
     const replay = replayCode ? engine.replay(replayCode) : null;
