@@ -12,14 +12,23 @@ import { declaration, validOnlineDeclaration, type EligibilityDeclaration } from
 export async function startMatchServer(options: { env?: NodeJS.ProcessEnv; chain?: MatchChain; journal?: MatchJournal; recordPublicKey?: string } = {}) {
   const env = options.env || process.env;
   const allowedOrigins = new Set((env.ALLOWED_ORIGINS || "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3107,http://127.0.0.1:3107").split(",").map((origin) => new URL(origin.trim()).origin));
-  const chain = options.chain || await createMatchChain(env);
-  const journal = options.journal || new MatchJournal(env.MATCH_DB_PATH || "data/matches.sqlite");
-  const engine = new MatchEngine(chain, journal);
   const auth = new WalletAuth();
   const declarations = new Map<string, EligibilityDeclaration>();
+  const activeSockets = new Map<string, { socket: WebSocket; token: string }>();
+  const configuredChain = options.chain || await createMatchChain(env);
+  const chain: MatchChain = configuredChain.config.eligibilityMode === "declaration" ? {
+    ...configuredChain,
+    async eligible(address, origin) {
+      const connection = activeSockets.get(address);
+      if (!connection || connection.socket.readyState !== WebSocket.OPEN || !validOnlineDeclaration(declarations.get(connection.token))) return false;
+      try { auth.resume(connection.token, address, origin); return true; }
+      catch { return false; }
+    },
+  } : configuredChain;
+  const journal = options.journal || new MatchJournal(env.MATCH_DB_PATH || "data/matches.sqlite");
+  const engine = new MatchEngine(chain, journal);
   const observers = new Map<WebSocket, (message: ServerMessage) => void>();
   engine.onLobby = (rooms) => { for (const send of observers.values()) send({ type: "lobby", rooms }); };
-  const activeSockets = new Map<string, WebSocket>();
   const ips = new Map<string, number>();
   const actions = new Map<string, number[]>();
   let closing = false;
@@ -71,9 +80,9 @@ export async function startMatchServer(options: { env?: NodeJS.ProcessEnv; chain
     };
     const peer = { send, origin };
     const attach = (wallet: string, token: string) => {
-      activeSockets.get(wallet)?.close(4001, "Signed in on another tab");
+      activeSockets.get(wallet)?.socket.close(4001, "Signed in on another tab");
       observers.delete(socket);
-      address = wallet; sessionToken = token; activeSockets.set(wallet, socket);
+      address = wallet; sessionToken = token; activeSockets.set(wallet, { socket, token });
       const saved = declarations.get(token);
       send({ type: "authenticated", address, token, eligibility: validOnlineDeclaration(saved) ? saved : null }); engine.attach(address, peer);
       send({ type: "goal_total", goals: journal.goals(address) });
@@ -102,7 +111,7 @@ export async function startMatchServer(options: { env?: NodeJS.ProcessEnv; chain
           auth.resume(message.token, message.address, origin); attach(message.address, message.token); return;
         }
         if (message.type === "ping" && typeof message.sentAt === "number") { send({ type: "pong", sentAt: message.sentAt }); return; }
-        if (!address || activeSockets.get(address) !== socket) throw new Error("Sign in with your wallet to play online.");
+        if (!address || activeSockets.get(address)?.socket !== socket) throw new Error("Sign in with your wallet to play online.");
         auth.resume(sessionToken, address, origin);
         if (message.type === "eligibility") {
           const saved = declaration(message, auth.sessions.get(sessionToken)!.expires);
@@ -149,7 +158,7 @@ export async function startMatchServer(options: { env?: NodeJS.ProcessEnv; chain
     socket.on("close", () => {
       observers.delete(socket); clearInterval(heartbeat); auth.challenges.delete(id);
       ips.set(ip, Math.max(0, (ips.get(ip) || 1) - 1));
-      if (address && activeSockets.get(address) === socket) {
+      if (address && activeSockets.get(address)?.socket === socket) {
         activeSockets.delete(address); if (!closing) engine.detach(address, peer);
       }
     });

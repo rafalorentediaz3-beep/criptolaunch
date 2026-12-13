@@ -90,6 +90,31 @@ test("all online rooms require an adult declaration, including free creation and
   const denied=receive(resumed.socket,"error");resumed.socket.send(JSON.stringify({type:"create",stake:"0",team:1}));assert.match((await denied).message,/18 or older/);
 });
 
+test("standalone SOL rooms use declarations bound to the active wallet session", async t => {
+  const chain = fakeChain();
+  chain.config.eligibilityMode = "declaration";
+  chain.eligible = () => { throw new Error("The declaration must come from the local session."); };
+  const app = await startMatchServer({ env: { PORT: "0", HOST: "127.0.0.1", ALLOWED_ORIGINS: origin }, chain, journal: new MatchJournal(":memory:") });
+  const sockets = [];
+  t.after(async () => { sockets.forEach(socket => socket.terminate()); await app.close(); });
+  const url = `ws://127.0.0.1:${app.server.address().port}`;
+  const host = await connect(url, Keypair.generate()); sockets.push(host.socket);
+  const guest = await connect(url, Keypair.generate()); sockets.push(guest.socket);
+  assert.equal(await app.engine.chain.eligible(host.address, "http://127.0.0.1:3000"), false);
+
+  const waiting = receive(host.socket, "room");
+  host.socket.send(JSON.stringify({ type: "create", team: 0, stake: "10000000" }));
+  const { room } = await waiting;
+  const joined = receive(guest.socket, "room", message => message.room.phase === "ready");
+  guest.socket.send(JSON.stringify({ type: "join", code: room.code, team: 1 }));
+  assert.equal((await joined).room.guest, guest.address);
+
+  const revoked = receive(guest.socket, "eligibility");
+  guest.socket.send(JSON.stringify({ type: "eligibility", adult: false, country: "", version: DECLARATION_VERSION }));
+  assert.equal((await revoked).declaration, null);
+  assert.equal(await app.engine.chain.eligible(guest.address, origin), false);
+});
+
 test("two authenticated sockets share one authoritative match and can reconnect", async (t) => {
   const app = await startMatchServer({ env: { PORT: "0", HOST: "127.0.0.1", ALLOWED_ORIGINS: origin }, journal: new MatchJournal(":memory:") });
   const sockets = [];
