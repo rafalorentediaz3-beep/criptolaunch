@@ -655,6 +655,12 @@ body { background-color:#f4f7f5; background-image:none; color:#1b2c24; }
 .club-player-skills meter::-webkit-meter-bar { background:#e4ede7; border:0; }
 .club-player-skills meter::-webkit-meter-optimum-value { background:#287551; }
 .team-roster-card.custom-team-card { background:#ecf6ef; border-color:#afcdb9; }
+.team-roster-card.memecoin-stars-card { color:#f7ffd0; border-color:#6d792a; background:radial-gradient(ellipse at 87% 12%,#566821 0%,#283a23 52%,#192e26 100%); }
+.memecoin-stars-card .club-roster-icon { color:#243417; background:#dbf471; }
+.memecoin-stars-card .team-roster-check { color:#e4fa8d; }
+.memecoin-roster .memecoin-character { gap:8px; padding:9px 9px 13px; }
+.memecoin-character .team-portrait { width:100%; height:124px; }
+.memecoin-ticker { padding-inline:4px; color:#4b6134; font-weight:700; font-size:12px; }
 .custom-team-card .club-roster-icon { color:#21704b; background:#dceee2; }
 .custom-team-card .club-roster-icon svg { fill:none; }
 .custom-team-editor { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:start; gap:16px; padding:16px; }

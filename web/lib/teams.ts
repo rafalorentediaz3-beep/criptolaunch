@@ -125,9 +125,21 @@ export const CLUB_ROSTERS = TEAMS.map((club, clubIndex) => [
   })),
 ]);
 
-const playable = CLUB_ROSTERS.flat();
+export const MEMECOIN_STARS_NAME = "Memecoin Stars";
+export const MEMECOIN_STARS = ([
+  { id: 501, name: "Bonk", ticker: "BONK", mascot: "shiba", skin: "#ed9f43", color: "#bc4527" },
+  { id: 502, name: "Dogwifhat", ticker: "WIF", mascot: "pink-hat", skin: "#bf865d", color: "#a53b74" },
+  { id: 503, name: "Pudgy Penguin", ticker: "PENGU", mascot: "penguin", skin: "#273554", color: "#266e99" },
+  { id: 504, name: "Popcat", ticker: "POPCAT", mascot: "popcat", skin: "#e5af70", color: "#546a36" },
+] as const).map(({ id, name, ticker, mascot, skin, color }) => ({
+  id, clubIndex: id, ticker,
+  skin: { name, playerName: name, mascot, skin, color, accent: "#23273c", trim: "#fff5d5",
+    hair: "#23273c", hairstyle: "crop", kit: "plain" } satisfies Team,
+}));
+
+const playable = [...CLUB_ROSTERS.flat(), ...MEMECOIN_STARS];
 export const playerById = new Map(playable.map(player => [player.id, player]));
 export const playerId = (skin: Team) => skin.custom ? CUSTOM_TEAM_ID : playable.find(player => player.skin === skin)?.id ?? 0;
 export const clubForPlayer = (id: number) => id === CUSTOM_TEAM_ID ? CUSTOM_TEAM_ID : playerById.get(id)?.clubIndex;
 const customClub = customTeam(defaultCustomDesign);
-export const clubForLobby = (id: number) => id === CUSTOM_TEAM_ID ? customClub : TEAMS[id] ?? TEAMS[0];
+export const clubForLobby = (id: number): Team => id === CUSTOM_TEAM_ID ? customClub : playerById.get(id)?.skin ?? TEAMS[0];

@@ -79,7 +79,13 @@ try {
   assert.equal(await evaluate("document.title"), "Football Heads | Online Games");
   await evaluate("document.querySelector('.team-pick-trigger').click()");
   await waitFor("!!document.querySelector('dialog[open] [data-team]')");
-  assert.deepEqual(await evaluate("[...document.querySelectorAll('dialog[open] [data-team]')].map(button => button.dataset.team)"), ["Custom team", ...TEAMS.map(team => team.name)]);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('dialog[open] [data-team]')].map(button => button.dataset.team)"), ["Custom team", "Memecoin Stars", ...TEAMS.map(team => team.name)]);
+  await evaluate("document.querySelector('dialog[open] [data-team=\"Memecoin Stars\"]').click()");
+  await waitFor("document.querySelectorAll('dialog[open] .memecoin-character').length === 4");
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('dialog[open] .memecoin-ticker')].map(label => label.textContent)"), ["$BONK", "$WIF", "$PENGU", "$POPCAT"]);
+  await waitFor("new Set([...document.querySelectorAll('dialog[open] .memecoin-character canvas')].map(canvas => canvas.toDataURL())).size === 4");
+  await evaluate("document.querySelector('dialog[open] button[aria-label=\"Back to clubs\"]').click()");
+  await waitFor("!!document.querySelector('dialog[open] [data-team=\"Real Madrid\"]')");
   await evaluate("document.querySelector('dialog[open] [data-team=\"Real Madrid\"]').click()");
   await waitFor("document.querySelectorAll('dialog[open] .club-player canvas').length === 4 && [...document.querySelectorAll('dialog[open] .club-player canvas')].every(canvas => canvas.getContext('2d').getImageData(canvas.width / 2, canvas.height / 2, 1, 1).data[3] > 0)");
   assert.equal(await evaluate("new Set([...document.querySelectorAll('dialog[open] .club-player canvas')].map(canvas => canvas.toDataURL())).size"), 4);

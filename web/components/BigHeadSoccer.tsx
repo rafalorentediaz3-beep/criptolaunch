@@ -214,6 +214,10 @@ const headScales = {
 const hairCrowns = { crop: -120, quiff: -129, curly: -128, swept: -123, tied: -120 };
 
 function drawSizedHead(ctx: CanvasRenderingContext2D, player: Player) {
+  if (player.mascot) {
+    drawMascotHead(ctx, player);
+    return;
+  }
   const design = player.custom;
   const size = design?.headSize ?? "Normal";
   if (!design || size === "Normal") {
@@ -232,6 +236,53 @@ function drawSizedHead(ctx: CanvasRenderingContext2D, player: Player) {
   // Keep the crown and feet in place. The visible torso shortens as the head grows.
   ctx.translate(0, crown); ctx.scale(width, height); ctx.translate(0, -crown);
   drawArcadeHead(ctx, player);
+  ctx.restore();
+}
+
+function drawMascotHead(ctx: CanvasRenderingContext2D, player: Player) {
+  ctx.save();
+  ctx.translate(4, -88);
+  ctx.strokeStyle = "#23273c";
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = "round";
+  const penguin = player.mascot === "penguin";
+  const cat = player.mascot === "popcat";
+  const hat = player.mascot === "pink-hat";
+  function oval(x: number, y: number, w: number, h: number, color: string, outline = false) {
+    ctx.beginPath(); ctx.ellipse(x, y, w, h, 0, 0, Math.PI * 2);
+    ctx.fillStyle = color; ctx.fill();
+    if (outline) ctx.stroke();
+  }
+  if (!penguin && !hat) {
+    for (const side of [-1, 1]) {
+      ctx.beginPath(); ctx.moveTo(side * 12, -19); ctx.lineTo(side * 28, -41); ctx.lineTo(side * 31, -8); ctx.closePath();
+      ctx.fillStyle = player.skin; ctx.fill(); ctx.stroke();
+      oval(side * 24, -23, 4, 8, "#e98983");
+    }
+  }
+  oval(0, 0, 34, 30, player.skin, true);
+  if (penguin) {
+    oval(-9, 3, 17, 22, "#fff4d9");
+    oval(9, 3, 17, 22, "#fff4d9");
+  } else {
+    oval(3, 13, 23, 13, "#fff2d6");
+  }
+  if (hat) {
+    oval(0, -23, 35, 18, "#f188bc", true);
+    oval(-7, -39, 8, 7, "#ffb3d5", true);
+    oval(0, -17, 35, 7, "#b84282", true);
+  }
+  oval(-10, -3, 3, 5, "#23273c");
+  oval(13, -3, 3, 5, "#23273c");
+  if (cat) {
+    oval(3, 14, 12, 12, "#322437");
+    oval(4, 20, 7, 4, "#ee839e");
+  } else {
+    oval(4, 9, penguin ? 10 : 6, 5, penguin ? "#f3a43e" : "#23273c", penguin);
+    if (!penguin) {
+      ctx.beginPath(); ctx.moveTo(-2, 15); ctx.quadraticCurveTo(4, 22, 12, 14); ctx.stroke();
+    }
+  }
   ctx.restore();
 }
 

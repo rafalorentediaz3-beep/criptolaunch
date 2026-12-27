@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Check, Shirt, UserPen, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Shirt, Sparkles, UserPen, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { drawPlayer } from "./BigHeadSoccer";
 import type { Team } from "@/lib/soccer";
-import { CLUB_ROSTERS, TEAMS } from "@/lib/teams";
+import { CLUB_ROSTERS, MEMECOIN_STARS, MEMECOIN_STARS_NAME, TEAMS } from "@/lib/teams";
 import { CUSTOM_TEAM_ID, CUSTOM_TEAM_NAME, customTeam } from "@/lib/custom-team";
 import { CustomTeamEditor } from "./CustomTeamEditor";
 
@@ -18,9 +18,9 @@ export function TeamPortrait({ team, branded = false }: { team: Team; branded?: 
     const ctx = element?.getContext("2d");
     if (!element || !ctx) return;
     const density = Math.min(2, window.devicePixelRatio || 1);
-    const width = team.custom ? 110 : 88;
+    const width = team.custom || team.mascot ? 110 : 88;
     element.width = Math.round(width * density);
-    const height = team.custom ? 128 : 116;
+    const height = team.mascot ? 138 : team.custom ? 128 : 116;
     element.height = Math.round(height * density);
     ctx.setTransform(element.width / width, 0, 0, element.height / height, 0, 0);
     drawPlayer(ctx, {
@@ -50,6 +50,7 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
   const [open, setOpen] = useState(false);
   const [clubIndex, setClubIndex] = useState<number | null>(null);
   const [previewSlot, setPreviewSlot] = useState(0);
+  const [showMemecoins, setShowMemecoins] = useState(false);
   const editingCustom = clubIndex === CUSTOM_TEAM_ID;
   const customUnavailable = unavailableTeam?.name === CUSTOM_TEAM_NAME;
   const roster = clubIndex === null ? undefined : CLUB_ROSTERS[clubIndex];
@@ -58,6 +59,7 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
 
   function openRoster() {
     setClubIndex(null);
+    setShowMemecoins(false);
     dialog.current?.showModal();
     dialog.current?.scrollTo(0, 0);
     setOpen(true);
@@ -85,8 +87,8 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
       }}>
         <div className="team-roster-header">
           <div className="team-roster-heading">
-            {(preview || editingCustom) && <button type="button" className="team-roster-close" aria-label="Back to clubs" onClick={() => setClubIndex(null)} autoFocus><ArrowLeft size={19} aria-hidden="true" /></button>}
-            <h2 id={titleId}>{editingCustom ? CUSTOM_TEAM_NAME : preview?.skin.name ?? pickerTitle}</h2>
+            {(preview || editingCustom || showMemecoins) && <button type="button" className="team-roster-close" aria-label="Back to clubs" onClick={() => { setClubIndex(null); setShowMemecoins(false); }} autoFocus><ArrowLeft size={19} aria-hidden="true" /></button>}
+            <h2 id={titleId}>{showMemecoins ? MEMECOIN_STARS_NAME : editingCustom ? CUSTOM_TEAM_NAME : preview?.skin.name ?? pickerTitle}</h2>
           </div>
           <button type="button" className="team-roster-close" aria-label="Close team picker" onClick={() => dialog.current?.close()}><X size={21} aria-hidden="true" /></button>
         </div>
@@ -122,7 +124,18 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
         {open && editingCustom && <CustomTeamEditor initial={team.custom} submitLabel={avatar ? "Use custom avatar" : undefined}
           preview={design => <TeamPortrait team={customTeam(design)} branded />}
           onChoose={design => { onChange(customTeam(design)); dialog.current?.close(); }} />}
-        {open && !roster && !editingCustom && (
+        {open && showMemecoins && <div className="team-roster-grid memecoin-roster">
+          {MEMECOIN_STARS.map(({ id, skin, ticker }) => (
+            <button type="button" key={id} className="team-roster-card memecoin-character" disabled={unavailableTeam?.name === skin.name}
+              aria-pressed={team.name === skin.name} onClick={() => { onChange(skin); dialog.current?.close(); }}>
+              <TeamPortrait team={skin} branded />
+              <strong className="team-roster-card-name">{skin.name}</strong>
+              <span className="memecoin-ticker">${ticker}</span>
+              {unavailableTeam?.name === skin.name && <span className="team-roster-unavailable">Already chosen</span>}
+            </button>
+          ))}
+        </div>}
+        {open && !roster && !editingCustom && !showMemecoins && (
           <div className="team-roster-grid">
             <button type="button" className="team-roster-card custom-team-card" data-team={CUSTOM_TEAM_NAME} disabled={customUnavailable} onClick={() => {
               setClubIndex(CUSTOM_TEAM_ID);
@@ -132,6 +145,14 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
               <span className="team-roster-card-name">{CUSTOM_TEAM_NAME}</span>
               {team.custom && <Check className="team-roster-check" size={17} aria-hidden="true" />}
               {customUnavailable && <span className="team-roster-unavailable">Already chosen</span>}
+            </button>
+            <button type="button" className="team-roster-card memecoin-stars-card" data-team={MEMECOIN_STARS_NAME} onClick={() => {
+              setShowMemecoins(true);
+              dialog.current?.scrollTo(0, 0);
+            }}>
+              <span className="club-roster-icon"><Sparkles size={25} aria-hidden="true" /></span>
+              <span className="team-roster-card-name">{MEMECOIN_STARS_NAME}</span>
+              {team.mascot ? <Check className="team-roster-check" size={17} aria-hidden="true" /> : <ArrowRight className="team-roster-check" size={17} aria-hidden="true" />}
             </button>
             {TEAMS.map((club, index) => {
               const selected = team.name === club.name;
