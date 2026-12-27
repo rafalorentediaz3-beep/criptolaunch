@@ -30,7 +30,7 @@ export function TeamPortrait({ team, branded = false }: { team: Team; branded?: 
   }, [team]);
 
   return (
-    <span className={`team-portrait${branded ? " team-portrait-branded" : ""}`} style={{ "--portrait-color": team.color } as CSSProperties}>
+    <span className={`team-portrait${branded ? " team-portrait-branded" : ""}${team.mascot === "trump" ? " team-portrait-trump" : ""}`} style={{ "--portrait-color": team.color } as CSSProperties}>
       {branded && <span className="team-portrait-brand" aria-hidden="true"><span>FOOTBALL</span>{" "}<span>HEADS</span></span>}
       <canvas ref={canvas} width={88} height={116} aria-hidden="true" />
     </span>
@@ -59,7 +59,7 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
 
   function openRoster() {
     setClubIndex(null);
-    setShowMemecoins(menuTile);
+    setShowMemecoins(false);
     dialog.current?.showModal();
     dialog.current?.scrollTo(0, 0);
     setOpen(true);
@@ -69,6 +69,7 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
     <>
       <button type="button" className={`team-pick-trigger${menuTile ? " portal-menu-tile portal-menu-picker portal-menu-stars" : ""}`} aria-label={menuTile ? MEMECOIN_STARS_NAME : avatar ? `${label}: ${team.playerName ?? team.name}. Change avatar` : `${label}: ${team.name}. Change team`} aria-haspopup="dialog" onClick={openRoster}>
         {menuTile ? <>
+          <span className="portal-stars-portrait" aria-hidden="true"><TeamPortrait team={MEMECOIN_STARS[4].skin} /></span>
           <span className="portal-stars-icon"><Sparkles size={25} aria-hidden="true" /></span>
           <strong>{MEMECOIN_STARS_NAME}</strong>
           <ArrowRight className="portal-stars-arrow" size={17} aria-hidden="true" />
@@ -126,11 +127,12 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
           onChoose={design => { onChange(customTeam(design)); dialog.current?.close(); }} />}
         {open && showMemecoins && <div className="team-roster-grid memecoin-roster">
           {MEMECOIN_STARS.map(({ id, skin, ticker }) => (
-            <button type="button" key={id} className="team-roster-card memecoin-character" disabled={unavailableTeam?.name === skin.name}
+            <button type="button" key={id} className={`team-roster-card memecoin-character${skin.mascot === "triple-t" ? " memecoin-featured" : ""}`} disabled={unavailableTeam?.name === skin.name}
               aria-pressed={team.name === skin.name} onClick={() => { onChange(skin); dialog.current?.close(); }}>
               <TeamPortrait team={skin} branded />
               <strong className="team-roster-card-name">{skin.name}</strong>
               <span className="memecoin-ticker">${ticker}</span>
+              {skin.mascot === "triple-t" && <span className="memecoin-award">Coin of the Year</span>}
               {unavailableTeam?.name === skin.name && <span className="team-roster-unavailable">Already chosen</span>}
             </button>
           ))}

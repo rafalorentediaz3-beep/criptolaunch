@@ -185,6 +185,18 @@ export function drawPlayer(ctx: CanvasRenderingContext2D, player: Player) {
   ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(-15, -23); ctx.lineTo(15, -23); ctx.stroke();
   ctx.restore();
+  if (player.mascot === "trump") {
+    ctx.fillStyle = "#f6f7f1";
+    ctx.beginPath(); ctx.moveTo(-10, -48); ctx.lineTo(0, -27); ctx.lineTo(10, -48); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#15203c";
+    ctx.beginPath(); ctx.moveTo(-20, -48); ctx.lineTo(-8, -48); ctx.lineTo(0, -29); ctx.lineTo(-17, -40); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(20, -48); ctx.lineTo(8, -48); ctx.lineTo(0, -29); ctx.lineTo(17, -40); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#c62a2c";
+    ctx.beginPath(); ctx.moveTo(-3, -45); ctx.lineTo(3, -45); ctx.lineTo(4, -40); ctx.lineTo(2, -38);
+    ctx.lineTo(5, -27); ctx.lineTo(0, -22); ctx.lineTo(-5, -27); ctx.lineTo(-2, -38); ctx.lineTo(-4, -40); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#5c1118"; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = "#e2b945"; ctx.beginPath(); ctx.arc(0, -23, 1.5, 0, Math.PI * 2); ctx.fill();
+  }
   if (player.jerseyNumber !== undefined) {
     ctx.fillStyle = player.numberColor || "#fff"; ctx.font = "bold 11px Arial"; ctx.textAlign = "center";
     ctx.save(); ctx.scale(direction, 1);
@@ -240,6 +252,14 @@ function drawSizedHead(ctx: CanvasRenderingContext2D, player: Player) {
 }
 
 function drawMascotHead(ctx: CanvasRenderingContext2D, player: Player) {
+  if (player.mascot === "triple-t") {
+    drawTripleTHead(ctx);
+    return;
+  }
+  if (player.mascot === "trump") {
+    drawTrumpHead(ctx);
+    return;
+  }
   ctx.save();
   ctx.translate(4, -88);
   ctx.strokeStyle = "#23273c";
@@ -283,6 +303,121 @@ function drawMascotHead(ctx: CanvasRenderingContext2D, player: Player) {
       ctx.beginPath(); ctx.moveTo(-2, 15); ctx.quadraticCurveTo(4, 22, 12, 14); ctx.stroke();
     }
   }
+  ctx.restore();
+}
+
+function drawTripleTHead(ctx: CanvasRenderingContext2D) {
+  ctx.save();
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+
+  // Tall carved head, with the same scale as the other playable mascots.
+  ctx.beginPath();
+  ctx.moveTo(-31, -111);
+  ctx.quadraticCurveTo(-31, -126, -12, -130);
+  ctx.quadraticCurveTo(10, -135, 29, -127);
+  ctx.quadraticCurveTo(35, -124, 34, -112);
+  ctx.lineTo(31, -76);
+  ctx.quadraticCurveTo(29, -61, 22, -56);
+  ctx.quadraticCurveTo(0, -49, -24, -57);
+  ctx.quadraticCurveTo(-30, -70, -31, -111);
+  ctx.closePath();
+  const wood = ctx.createLinearGradient(-33, -95, 34, -88);
+  wood.addColorStop(0, "#8a4412");
+  wood.addColorStop(.24, "#c77924");
+  wood.addColorStop(.56, "#df9339");
+  wood.addColorStop(.82, "#ae641c");
+  wood.addColorStop(1, "#79400f");
+  ctx.fillStyle = wood;
+  ctx.fill();
+  ctx.save(); ctx.clip();
+  ctx.fillStyle = "rgba(255,217,129,.15)";
+  for (const [x, width] of [[-21, 7], [-3, 5], [16, 5]]) ctx.fillRect(x, -138, width, 87);
+  ctx.strokeStyle = "rgba(93,39,7,.2)"; ctx.lineWidth = 2;
+  for (const x of [-25, -9, 8, 24]) {
+    ctx.beginPath(); ctx.moveTo(x, -128); ctx.quadraticCurveTo(x + 4, -93, x + 1, -60); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.strokeStyle = "#21170e"; ctx.lineWidth = 3.2; ctx.stroke();
+
+  // Heavy brows and sideways eyes are the defining expression.
+  ctx.strokeStyle = "#38200e"; ctx.lineWidth = 4;
+  for (const [start, end] of [[-24, -3], [9, 29]]) {
+    ctx.beginPath(); ctx.moveTo(start, -105);
+    ctx.quadraticCurveTo((start + end) / 2, -111, end, -104); ctx.stroke();
+  }
+  ctx.strokeStyle = "#20160e"; ctx.lineWidth = 2.4;
+  for (const [x, width] of [[-13, 14], [21, 13]]) {
+    ctx.beginPath(); ctx.ellipse(x, -89, width, 10.5, -.08, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff9ed"; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x + 4, -88, 6, 8, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#261d16"; ctx.fill();
+    ctx.beginPath(); ctx.arc(x + 6, -92, 1.7, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff"; ctx.fill();
+  }
+  ctx.strokeStyle = "#66310d"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, -82); ctx.quadraticCurveTo(-2, -73, 7, -74);
+  ctx.quadraticCurveTo(14, -70, 18, -76); ctx.stroke();
+  ctx.strokeStyle = "#4a250d"; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(-7, -65); ctx.quadraticCurveTo(5, -57, 19, -65); ctx.stroke();
+
+  // Silver necklace and pendant sit over the black number 69 jersey.
+  ctx.strokeStyle = "#4c5150"; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(-24, -57); ctx.quadraticCurveTo(0, -40, 23, -57); ctx.stroke();
+  ctx.strokeStyle = "#f5f7f5"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-24, -57); ctx.quadraticCurveTo(0, -40, 23, -57); ctx.stroke();
+  ctx.fillStyle = "#f7f8f6";
+  ctx.strokeStyle = "#45494a"; ctx.lineWidth = .8;
+  ctx.font = "900 9px Arial"; ctx.textAlign = "center";
+  ctx.strokeText("TTT", 0, -37); ctx.fillText("TTT", 0, -37);
+  ctx.restore();
+}
+
+function drawTrumpHead(ctx: CanvasRenderingContext2D) {
+  ctx.save();
+  ctx.lineJoin = "round"; ctx.lineCap = "round";
+  ctx.strokeStyle = "#261b13"; ctx.lineWidth = 2.8;
+  ctx.fillStyle = "#f49a49";
+  for (const x of [-32, 32]) {
+    ctx.beginPath(); ctx.ellipse(x, -82, 6, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  }
+  ctx.beginPath();
+  ctx.moveTo(-34, -104); ctx.quadraticCurveTo(-31, -122, -9, -124);
+  ctx.quadraticCurveTo(22, -128, 33, -107); ctx.lineTo(35, -75);
+  ctx.quadraticCurveTo(34, -52, 4, -53); ctx.quadraticCurveTo(-30, -51, -35, -75);
+  ctx.closePath();
+  const face = ctx.createLinearGradient(-34, -88, 34, -83);
+  face.addColorStop(0, "#d9782e"); face.addColorStop(.42, "#ffa955"); face.addColorStop(1, "#dc7a2b");
+  ctx.fillStyle = face; ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#f8bc4f";
+  ctx.beginPath();
+  ctx.moveTo(-32, -110); ctx.quadraticCurveTo(-29, -128, -7, -132);
+  ctx.quadraticCurveTo(8, -139, 23, -130); ctx.quadraticCurveTo(38, -118, 39, -130);
+  ctx.quadraticCurveTo(45, -111, 28, -105); ctx.quadraticCurveTo(11, -101, -5, -111);
+  ctx.quadraticCurveTo(-19, -100, -32, -101); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#d98725"; ctx.lineWidth = 2.2;
+  for (const offset of [-5, 1, 7]) {
+    ctx.beginPath(); ctx.moveTo(-20 + offset, -119);
+    ctx.quadraticCurveTo(0 + offset, -133, 24 + offset, -114); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(-29, -103); ctx.quadraticCurveTo(-38, -90, -28, -78);
+  ctx.moveTo(29, -106); ctx.quadraticCurveTo(35, -94, 29, -81); ctx.stroke();
+  ctx.strokeStyle = "#3b2615"; ctx.lineWidth = 3.8;
+  ctx.beginPath(); ctx.moveTo(-28, -103); ctx.lineTo(-8, -97); ctx.lineTo(-2, -101);
+  ctx.moveTo(28, -103); ctx.lineTo(9, -97); ctx.lineTo(3, -101); ctx.stroke();
+  ctx.strokeStyle = "#211b18"; ctx.lineWidth = 2;
+  for (const x of [-16, 16]) {
+    ctx.beginPath(); ctx.ellipse(x, -88, 12, 8, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#fffaf3"; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x + 4, -87, 5, 6, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#20242a"; ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x + 5, -90, 1.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = "#e78335"; ctx.strokeStyle = "#8e431d"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(-3, -82); ctx.quadraticCurveTo(-8, -72, 0, -70);
+  ctx.quadraticCurveTo(9, -68, 11, -75); ctx.quadraticCurveTo(5, -79, -3, -82); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#4f2b1c"; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(-10, -62); ctx.quadraticCurveTo(0, -66, 10, -62); ctx.stroke();
   ctx.restore();
 }
 

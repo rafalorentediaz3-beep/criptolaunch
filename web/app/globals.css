@@ -601,6 +601,7 @@ body { background-color:#f4f7f5; background-image:none; color:#1b2c24; }
 .team-pick-player { color:#52675a; font-size:13px; }
 .team-pick-arrow { flex-shrink:0; color:var(--arena-accent); }
 .team-portrait { display:grid; grid-template: minmax(0,1fr) / minmax(0,1fr); place-items:center; overflow:hidden; border-radius:7px; background:color-mix(in srgb, var(--portrait-color) 14%, #eaf1ec); }
+.team-portrait-trump { background:#fff0aa; }
 .team-portrait canvas { display:block; width:auto; height:100%; max-width:100%; object-fit:contain; }
 .team-portrait-branded { position:relative; container-type:inline-size; }
 .team-portrait-brand {
@@ -661,6 +662,8 @@ body { background-color:#f4f7f5; background-image:none; color:#1b2c24; }
 .memecoin-roster .memecoin-character { gap:8px; padding:9px 9px 13px; }
 .memecoin-character .team-portrait { width:100%; height:124px; }
 .memecoin-ticker { padding-inline:4px; color:#4b6134; font-weight:700; font-size:12px; }
+.memecoin-roster .memecoin-featured { border-color:#c99525; background:#fffaf0; }
+.memecoin-award { align-self:flex-start; margin:3px 4px 0; padding:4px 8px; border-radius:999px; background:#f5c549; color:#3e2a04; font-size:11px; font-weight:800; }
 .custom-team-card .club-roster-icon { color:#21704b; background:#dceee2; }
 .custom-team-card .club-roster-icon svg { fill:none; }
 .custom-team-editor { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:start; gap:16px; padding:16px; }
@@ -1060,6 +1063,7 @@ main:has(> .football-portal[data-landing]) { display:grid; align-content:center;
 .portal-menu-tile.portal-menu-picker { width:100%; cursor:pointer; }
 .portal-menu-tile.portal-menu-stars {
   position:relative;
+  overflow:hidden;
   grid-template-rows:44px 1fr auto;
   justify-items:start;
   text-align:left;
@@ -1067,6 +1071,9 @@ main:has(> .football-portal[data-landing]) { display:grid; align-content:center;
   border-color:#6d792a;
   background:radial-gradient(ellipse at 87% 12%,#566821 0%,#283a23 52%,#192e26 100%);
 }
+.portal-menu-stars > .portal-stars-portrait { position:absolute; inset:0 12% 0 auto; grid-column:auto; grid-row:auto; display:grid; place-items:center; width:42%; pointer-events:none; opacity:.87; }
+.portal-menu-stars > .portal-stars-portrait > .team-portrait { width:100%; height:100%; background:transparent; }
+.portal-menu-stars > .portal-stars-icon,.portal-menu-stars > strong,.portal-menu-stars > .portal-stars-arrow { position:relative; z-index:1; }
 .portal-menu-tile.portal-menu-stars:hover { border-color:#a9c74a; box-shadow:0 4px 12px #15251c3a; }
 .portal-menu-stars > .portal-stars-icon {
   grid-row:1; display:grid; place-items:center; width:50px; height:44px;

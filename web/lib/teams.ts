@@ -131,10 +131,15 @@ export const MEMECOIN_STARS = ([
   { id: 502, name: "Dogwifhat", ticker: "WIF", mascot: "pink-hat", skin: "#bf865d", color: "#a53b74" },
   { id: 503, name: "Pudgy Penguin", ticker: "PENGU", mascot: "penguin", skin: "#273554", color: "#266e99" },
   { id: 504, name: "Popcat", ticker: "POPCAT", mascot: "popcat", skin: "#e5af70", color: "#546a36" },
+  { id: 505, name: "Triple T", ticker: "TripleT", mascot: "triple-t", skin: "#ad671f", color: "#111313" },
+  { id: 506, name: "Official Trump", ticker: "TRUMP", mascot: "trump", skin: "#f39b45", color: "#202a49" },
 ] as const).map(({ id, name, ticker, mascot, skin, color }) => ({
   id, clubIndex: id, ticker,
   skin: { name, playerName: name, mascot, skin, color, accent: "#23273c", trim: "#fff5d5",
-    hair: "#23273c", hairstyle: "crop", kit: "plain" } satisfies Team,
+    hair: "#23273c", hairstyle: "crop", kit: "plain",
+    ...(mascot === "triple-t" && { jerseyNumber: 69, sleeveColor: "#f5f5f3", numberColor: "#fff" }),
+    ...(mascot === "trump" && { trim: "#f8f6e8", sleeveColor: "#202a49" }),
+  } satisfies Team,
 }));
 
 const playable = [...CLUB_ROSTERS.flat(), ...MEMECOIN_STARS];

@@ -4,7 +4,7 @@ export type GameMode = "solo" | "local";
 export const REGULATION_SECONDS = 90;
 export type CpuDifficulty = "hard" | "impossible";
 export type Team = {
-  mascot?: "shiba" | "pink-hat" | "penguin" | "popcat";
+  mascot?: "shiba" | "pink-hat" | "penguin" | "popcat" | "triple-t" | "trump";
   name: string;
   color: string;
   accent: string;
