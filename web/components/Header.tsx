@@ -77,10 +77,7 @@ export function Header() {
   return <><header className="site-header">
     <div className="site-header-inner">
       <a href="/" className="site-brand" aria-label="Football Heads home" onClick={restartHome}>
-        <span className="brand-mark football-brand-mark">
-          <img className="brand-emblem" src="/profile-emblem.svg" width={96} height={36} alt="" />
-        </span>
-        Football Heads<span className="brand-period">.</span>
+        <span className="brand-wordmark">Football Heads<span className="brand-period">.</span></span>
       </a>
       <RankGuideButton level={presence?.rank?.rankLevel ?? 1} label={presence?.rank?.rank ?? "Silver I"} />
       <div className="header-wallet">
