@@ -451,18 +451,18 @@ function drawTrumpHead(ctx: CanvasRenderingContext2D) {
   ctx.moveTo(-6, -115); ctx.quadraticCurveTo(12, -125, 31, -116); ctx.stroke();
 
   // Soft, lifted brows and open eyes make the expression warm and approachable.
-  ctx.strokeStyle = "#9b4e25"; ctx.lineWidth = 3.2;
+  ctx.strokeStyle = "#9b4e25"; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(-29, -99); ctx.quadraticCurveTo(-17, -108, -3, -100);
   ctx.moveTo(29, -99); ctx.quadraticCurveTo(17, -108, 3, -100); ctx.stroke();
-  ctx.strokeStyle = "#42251b"; ctx.lineWidth = 2.3;
+  ctx.strokeStyle = "#563526"; ctx.lineWidth = 1.8;
   for (const side of [-1, 1]) {
-    ctx.beginPath(); ctx.ellipse(side * 16, -87, 13, 9, side * -.06, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.ellipse(side * 16, -87, 10.5, 7.2, side * -.04, 0, Math.PI * 2);
     ctx.fillStyle = "#fffdf6"; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(side * 16.5, -86, 5.5, 6.3, 0, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.ellipse(side * 16.5, -86.5, 4.2, 5, 0, 0, Math.PI * 2);
     ctx.fillStyle = "#8f552e"; ctx.fill();
-    ctx.beginPath(); ctx.ellipse(side * 16.5, -86, 3, 4.4, 0, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.ellipse(side * 16.5, -86.5, 2.4, 3.5, 0, 0, Math.PI * 2);
     ctx.fillStyle = "#211b19"; ctx.fill();
-    ctx.beginPath(); ctx.arc(side * 18, -89, 1.7, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.arc(side * 17.5, -88.5, 1.1, 0, Math.PI * 2);
     ctx.fillStyle = "#fff"; ctx.fill();
   }
   ctx.fillStyle = "rgba(229,105,82,.2)";
