@@ -450,48 +450,41 @@ function drawTrumpHead(ctx: CanvasRenderingContext2D) {
   ctx.beginPath(); ctx.moveTo(-29, -108); ctx.quadraticCurveTo(-22, -119, -9, -121);
   ctx.moveTo(-6, -115); ctx.quadraticCurveTo(12, -125, 31, -116); ctx.stroke();
 
-  // Furrowed brows angle down toward the centre over narrowed eyes.
-  ctx.fillStyle = "#c96826";
-  ctx.beginPath(); ctx.moveTo(-30, -102); ctx.quadraticCurveTo(-18, -103, -2, -96);
-  ctx.lineTo(-5, -101); ctx.quadraticCurveTo(-19, -109, -30, -102); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(30, -103); ctx.quadraticCurveTo(17, -104, 3, -96);
-  ctx.lineTo(6, -101); ctx.quadraticCurveTo(20, -110, 30, -103); ctx.fill();
-  ctx.strokeStyle = "#542815"; ctx.lineWidth = 3.5;
-  ctx.beginPath(); ctx.moveTo(-30, -103); ctx.quadraticCurveTo(-18, -105, -2, -96);
-  ctx.moveTo(30, -104); ctx.quadraticCurveTo(17, -105, 3, -96); ctx.stroke();
-  ctx.strokeStyle = "rgba(113,49,23,.7)"; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(-3, -103); ctx.lineTo(-1, -98); ctx.moveTo(3, -103); ctx.lineTo(1, -98); ctx.stroke();
-
-  ctx.strokeStyle = "#211914"; ctx.lineWidth = 2.8;
+  // Soft, lifted brows and open eyes make the expression warm and approachable.
+  ctx.strokeStyle = "#9b4e25"; ctx.lineWidth = 3.2;
+  ctx.beginPath(); ctx.moveTo(-29, -99); ctx.quadraticCurveTo(-17, -108, -3, -100);
+  ctx.moveTo(29, -99); ctx.quadraticCurveTo(17, -108, 3, -100); ctx.stroke();
+  ctx.strokeStyle = "#42251b"; ctx.lineWidth = 2.3;
   for (const side of [-1, 1]) {
-    const outer = side * 29;
-    const inner = side * 3;
-    ctx.beginPath();
-    ctx.moveTo(outer, -89);
-    ctx.quadraticCurveTo(side * 20, -99, inner, -90);
-    ctx.quadraticCurveTo(side * 14, -77, outer, -82);
-    ctx.quadraticCurveTo(side * 34, -82, outer, -89);
-    ctx.closePath();
-    ctx.fillStyle = "#fffdf5"; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(side * 15, -87, 5.2, 6.5, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "#171b20"; ctx.fill();
-    ctx.beginPath(); ctx.arc(side * 16, -90, 1.7, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.ellipse(side * 16, -87, 13, 9, side * -.06, 0, Math.PI * 2);
+    ctx.fillStyle = "#fffdf6"; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(side * 16.5, -86, 5.5, 6.3, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#8f552e"; ctx.fill();
+    ctx.beginPath(); ctx.ellipse(side * 16.5, -86, 3, 4.4, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#211b19"; ctx.fill();
+    ctx.beginPath(); ctx.arc(side * 18, -89, 1.7, 0, Math.PI * 2);
     ctx.fillStyle = "#fff"; ctx.fill();
   }
+  ctx.fillStyle = "rgba(229,105,82,.2)";
+  ctx.beginPath(); ctx.ellipse(-24, -70, 7, 4, -.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(24, -70, 7, 4, .2, 0, Math.PI * 2); ctx.fill();
 
-  // Broad nose and a tight frown finish the stern expression.
-  ctx.strokeStyle = "#a84f23"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(0, -86); ctx.quadraticCurveTo(-3, -77, -7, -73);
-  ctx.quadraticCurveTo(-8, -68, 0, -68); ctx.quadraticCurveTo(9, -68, 8, -73);
-  ctx.quadraticCurveTo(4, -78, 2, -86); ctx.stroke();
+  // Rounded nose and an easy smile finish the friendly face.
+  ctx.strokeStyle = "#a84f23"; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(0, -84); ctx.quadraticCurveTo(-2, -77, -6, -73);
+  ctx.quadraticCurveTo(-8, -68, 0, -68); ctx.quadraticCurveTo(8, -68, 7, -73);
+  ctx.quadraticCurveTo(3, -78, 2, -84); ctx.stroke();
   ctx.fillStyle = "#d87234";
-  ctx.beginPath(); ctx.ellipse(-5, -71, 3, 1.5, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.ellipse(5, -71, 3, 1.5, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = "#68301d"; ctx.lineWidth = 2.8;
-  ctx.beginPath(); ctx.moveTo(-14, -62); ctx.quadraticCurveTo(-4, -70, 0, -67);
-  ctx.quadraticCurveTo(6, -70, 15, -62); ctx.stroke();
-  ctx.strokeStyle = "rgba(255,211,143,.55)"; ctx.lineWidth = 1.4;
-  ctx.beginPath(); ctx.moveTo(-8, -58); ctx.quadraticCurveTo(1, -55, 9, -58); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(-4.5, -71, 2.5, 1.2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(4.5, -71, 2.5, 1.2, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#874322";
+  ctx.beginPath(); ctx.moveTo(-15, -62); ctx.quadraticCurveTo(0, -52, 15, -62);
+  ctx.quadraticCurveTo(12, -55, 0, -55); ctx.quadraticCurveTo(-11, -55, -15, -62); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = "#fff8e9";
+  ctx.beginPath(); ctx.moveTo(-11, -61); ctx.quadraticCurveTo(0, -55, 11, -61);
+  ctx.quadraticCurveTo(7, -59, 0, -59); ctx.quadraticCurveTo(-7, -59, -11, -61); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = "rgba(255,211,143,.65)"; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(-8, -54); ctx.quadraticCurveTo(1, -51, 9, -54); ctx.stroke();
   ctx.restore();
 }
 
