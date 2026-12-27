@@ -69,7 +69,7 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
     <>
       <button type="button" className={`team-pick-trigger${menuTile ? " portal-menu-tile portal-menu-picker portal-menu-stars" : ""}`} aria-label={menuTile ? MEMECOIN_STARS_NAME : avatar ? `${label}: ${team.playerName ?? team.name}. Change avatar` : `${label}: ${team.name}. Change team`} aria-haspopup="dialog" onClick={openRoster}>
         {menuTile ? <>
-          <span className="portal-stars-portrait" aria-hidden="true"><TeamPortrait team={MEMECOIN_STARS[4].skin} /></span>
+          <span className="portal-stars-portrait" aria-hidden="true"><TeamPortrait team={MEMECOIN_STARS[5].skin} /></span>
           <span className="portal-stars-icon"><Sparkles size={25} aria-hidden="true" /></span>
           <strong>{MEMECOIN_STARS_NAME}</strong>
           <ArrowRight className="portal-stars-arrow" size={17} aria-hidden="true" />
