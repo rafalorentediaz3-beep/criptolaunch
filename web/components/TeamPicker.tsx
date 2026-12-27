@@ -59,7 +59,7 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
 
   function openRoster() {
     setClubIndex(null);
-    setShowMemecoins(false);
+    setShowMemecoins(menuTile);
     dialog.current?.showModal();
     dialog.current?.scrollTo(0, 0);
     setOpen(true);
@@ -67,13 +67,13 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
 
   return (
     <>
-      <button type="button" className={`team-pick-trigger${menuTile ? " portal-menu-tile portal-menu-picker portal-menu-picker-character" : ""}`} aria-label={avatar ? `${label}: ${team.playerName ?? team.name}. Change avatar` : `${label}: ${team.name}. Change team`} aria-haspopup="dialog" onClick={openRoster}>
-        <TeamPortrait team={team} />
+      <button type="button" className={`team-pick-trigger${menuTile ? " portal-menu-tile portal-menu-picker portal-menu-stars" : ""}`} aria-label={menuTile ? MEMECOIN_STARS_NAME : avatar ? `${label}: ${team.playerName ?? team.name}. Change avatar` : `${label}: ${team.name}. Change team`} aria-haspopup="dialog" onClick={openRoster}>
         {menuTile ? <>
-          <strong>{team.name}</strong>
-          <span>{team.playerName}</span>
-          <b>Choose your character <span aria-hidden="true">→</span></b>
+          <span className="portal-stars-icon"><Sparkles size={25} aria-hidden="true" /></span>
+          <strong>{MEMECOIN_STARS_NAME}</strong>
+          <ArrowRight className="portal-stars-arrow" size={17} aria-hidden="true" />
         </> : <>
+          <TeamPortrait team={team} />
           <span className="team-pick-copy">
             <span className="team-pick-label">{label}</span>
             <strong>{team.name}</strong>

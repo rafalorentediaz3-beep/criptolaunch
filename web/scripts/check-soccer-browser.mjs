@@ -77,7 +77,9 @@ try {
   await waitFor("[...document.querySelectorAll('.mode-catalog button')].some(b => b.querySelector('h2')?.textContent === 'CPU' && Object.keys(b).some(k => k.startsWith('__reactProps')))");
   await waitFor("document.querySelectorAll('.mode-card-art img').length === 3 && [...document.querySelectorAll('.mode-card-art img')].every(i=>i.complete&&i.naturalWidth>0)");
   assert.equal(await evaluate("document.title"), "Football Heads | Online Games");
-  await evaluate("document.querySelector('.team-pick-trigger').click()");
+  await evaluate("document.querySelector('.portal-menu-stars').click()");
+  await waitFor("document.querySelectorAll('dialog[open] .memecoin-character').length === 4");
+  await evaluate("document.querySelector('dialog[open] button[aria-label=\"Back to clubs\"]').click()");
   await waitFor("!!document.querySelector('dialog[open] [data-team]')");
   assert.deepEqual(await evaluate("[...document.querySelectorAll('dialog[open] [data-team]')].map(button => button.dataset.team)"), ["Custom team", "Memecoin Stars", ...TEAMS.map(team => team.name)]);
   await evaluate("document.querySelector('dialog[open] [data-team=\"Memecoin Stars\"]').click()");

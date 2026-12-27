@@ -1058,6 +1058,22 @@ main:has(> .football-portal[data-landing]) { display:grid; align-content:center;
 .portal-menu-challenge { border-color:#735343; background:linear-gradient(145deg,#fffaf5,#f7ece4); }
 .portal-menu-challenge > svg,.portal-menu-challenge > b { color:#a3462e; }
 .portal-menu-tile.portal-menu-picker { width:100%; cursor:pointer; }
+.portal-menu-tile.portal-menu-stars {
+  position:relative;
+  grid-template-rows:44px 1fr auto;
+  justify-items:start;
+  text-align:left;
+  color:#f7ffd0;
+  border-color:#6d792a;
+  background:radial-gradient(ellipse at 87% 12%,#566821 0%,#283a23 52%,#192e26 100%);
+}
+.portal-menu-tile.portal-menu-stars:hover { border-color:#a9c74a; box-shadow:0 4px 12px #15251c3a; }
+.portal-menu-stars > .portal-stars-icon {
+  grid-row:1; display:grid; place-items:center; width:50px; height:44px;
+  border-radius:9px; background:#dbf471; color:#243417;
+}
+.portal-menu-stars > strong { grid-row:3; }
+.portal-menu-stars > .portal-stars-arrow { position:absolute; top:14px; right:14px; width:17px; height:17px; color:#e4fa8d; }
 .portal-menu-tile.portal-menu-picker > .team-portrait,
 .portal-menu-tile.portal-menu-picker > .ball-picker-icon { grid-column:1; grid-row:1; width:34px; height:34px; }
 .portal-menu-picker > .ball-picker-icon { border-radius:50%; background:#e9f2ec; }
