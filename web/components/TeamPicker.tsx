@@ -137,6 +137,14 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
         </div>}
         {open && !roster && !editingCustom && !showMemecoins && (
           <div className="team-roster-grid">
+            <button type="button" className="team-roster-card memecoin-stars-card" data-team={MEMECOIN_STARS_NAME} onClick={() => {
+              setShowMemecoins(true);
+              dialog.current?.scrollTo(0, 0);
+            }}>
+              <span className="club-roster-icon"><Sparkles size={25} aria-hidden="true" /></span>
+              <span className="team-roster-card-name">{MEMECOIN_STARS_NAME}</span>
+              {team.mascot ? <Check className="team-roster-check" size={17} aria-hidden="true" /> : <ArrowRight className="team-roster-check" size={17} aria-hidden="true" />}
+            </button>
             <button type="button" className="team-roster-card custom-team-card" data-team={CUSTOM_TEAM_NAME} disabled={customUnavailable} onClick={() => {
               setClubIndex(CUSTOM_TEAM_ID);
               dialog.current?.scrollTo(0, 0);
@@ -145,14 +153,6 @@ export function TeamPicker({ label, team, unavailableTeam, onChange, avatar = fa
               <span className="team-roster-card-name">{CUSTOM_TEAM_NAME}</span>
               {team.custom && <Check className="team-roster-check" size={17} aria-hidden="true" />}
               {customUnavailable && <span className="team-roster-unavailable">Already chosen</span>}
-            </button>
-            <button type="button" className="team-roster-card memecoin-stars-card" data-team={MEMECOIN_STARS_NAME} onClick={() => {
-              setShowMemecoins(true);
-              dialog.current?.scrollTo(0, 0);
-            }}>
-              <span className="club-roster-icon"><Sparkles size={25} aria-hidden="true" /></span>
-              <span className="team-roster-card-name">{MEMECOIN_STARS_NAME}</span>
-              {team.mascot ? <Check className="team-roster-check" size={17} aria-hidden="true" /> : <ArrowRight className="team-roster-check" size={17} aria-hidden="true" />}
             </button>
             {TEAMS.map((club, index) => {
               const selected = team.name === club.name;

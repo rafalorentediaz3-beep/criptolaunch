@@ -81,7 +81,7 @@ try {
   await waitFor("document.querySelectorAll('dialog[open] .memecoin-character').length === 4");
   await evaluate("document.querySelector('dialog[open] button[aria-label=\"Back to clubs\"]').click()");
   await waitFor("!!document.querySelector('dialog[open] [data-team]')");
-  assert.deepEqual(await evaluate("[...document.querySelectorAll('dialog[open] [data-team]')].map(button => button.dataset.team)"), ["Custom team", "Memecoin Stars", ...TEAMS.map(team => team.name)]);
+  assert.deepEqual(await evaluate("[...document.querySelectorAll('dialog[open] [data-team]')].map(button => button.dataset.team)"), ["Memecoin Stars", "Custom team", ...TEAMS.map(team => team.name)]);
   await evaluate("document.querySelector('dialog[open] [data-team=\"Memecoin Stars\"]').click()");
   await waitFor("document.querySelectorAll('dialog[open] .memecoin-character').length === 4");
   assert.deepEqual(await evaluate("[...document.querySelectorAll('dialog[open] .memecoin-ticker')].map(label => label.textContent)"), ["$BONK", "$WIF", "$PENGU", "$POPCAT"]);
