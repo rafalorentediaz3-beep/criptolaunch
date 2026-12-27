@@ -20,7 +20,7 @@ export function TeamPortrait({ team, branded = false }: { team: Team; branded?: 
     const density = Math.min(2, window.devicePixelRatio || 1);
     const width = team.custom || team.mascot ? 110 : 88;
     element.width = Math.round(width * density);
-    const height = team.mascot ? 138 : team.custom ? 128 : 116;
+    const height = team.mascot === "trump" ? 150 : team.mascot ? 138 : team.custom ? 128 : 116;
     element.height = Math.round(height * density);
     ctx.setTransform(element.width / width, 0, 0, element.height / height, 0, 0);
     drawPlayer(ctx, {

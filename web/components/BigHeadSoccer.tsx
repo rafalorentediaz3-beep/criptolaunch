@@ -191,6 +191,14 @@ export function drawPlayer(ctx: CanvasRenderingContext2D, player: Player) {
     ctx.fillStyle = "#15203c";
     ctx.beginPath(); ctx.moveTo(-20, -48); ctx.lineTo(-8, -48); ctx.lineTo(0, -29); ctx.lineTo(-17, -40); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(20, -48); ctx.lineTo(8, -48); ctx.lineTo(0, -29); ctx.lineTo(17, -40); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#8190ad"; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-19, -31); ctx.lineTo(-10, -31); ctx.lineTo(-10, -28); ctx.lineTo(-19, -28); ctx.closePath();
+    ctx.moveTo(10, -31); ctx.lineTo(19, -31); ctx.lineTo(19, -28); ctx.lineTo(10, -28); ctx.closePath();
+    ctx.stroke();
+    ctx.strokeStyle = "#d8dce2"; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(-11, -47); ctx.lineTo(-6, -40); ctx.lineTo(-11, -35);
+    ctx.moveTo(11, -47); ctx.lineTo(6, -40); ctx.lineTo(11, -35); ctx.stroke();
     ctx.fillStyle = "#c62a2c";
     ctx.beginPath(); ctx.moveTo(-3, -45); ctx.lineTo(3, -45); ctx.lineTo(4, -40); ctx.lineTo(2, -38);
     ctx.lineTo(5, -27); ctx.lineTo(0, -22); ctx.lineTo(-5, -27); ctx.lineTo(-2, -38); ctx.lineTo(-4, -40); ctx.closePath(); ctx.fill();
@@ -376,48 +384,114 @@ function drawTripleTHead(ctx: CanvasRenderingContext2D) {
 function drawTrumpHead(ctx: CanvasRenderingContext2D) {
   ctx.save();
   ctx.lineJoin = "round"; ctx.lineCap = "round";
-  ctx.strokeStyle = "#261b13"; ctx.lineWidth = 2.8;
-  ctx.fillStyle = "#f49a49";
+
+  // Side locks sit behind the broad, square-jawed face.
+  ctx.strokeStyle = "#21170f"; ctx.lineWidth = 3;
+  ctx.fillStyle = "#f5ae3c";
+  ctx.beginPath();
+  ctx.moveTo(-29, -115); ctx.quadraticCurveTo(-45, -112, -43, -97);
+  ctx.quadraticCurveTo(-48, -83, -39, -73); ctx.quadraticCurveTo(-32, -69, -29, -81);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#ffd66b"; ctx.lineWidth = 2.4;
+  ctx.beginPath(); ctx.moveTo(-39, -105); ctx.quadraticCurveTo(-29, -106, -35, -94);
+  ctx.quadraticCurveTo(-43, -87, -35, -78); ctx.stroke();
+  ctx.fillStyle = "#f5ae3c"; ctx.strokeStyle = "#21170f"; ctx.lineWidth = 2.8;
+  ctx.beginPath(); ctx.moveTo(27, -114); ctx.quadraticCurveTo(41, -108, 38, -93);
+  ctx.quadraticCurveTo(39, -81, 31, -76); ctx.quadraticCurveTo(27, -82, 30, -94);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#ffd66b"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(32, -108); ctx.quadraticCurveTo(37, -98, 32, -85); ctx.stroke();
+
+  ctx.strokeStyle = "#21170f"; ctx.lineWidth = 2.8;
+  ctx.fillStyle = "#ef9540";
   for (const x of [-32, 32]) {
-    ctx.beginPath(); ctx.ellipse(x, -82, 6, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x, -82, 7, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
   ctx.beginPath();
-  ctx.moveTo(-34, -104); ctx.quadraticCurveTo(-31, -122, -9, -124);
-  ctx.quadraticCurveTo(22, -128, 33, -107); ctx.lineTo(35, -75);
-  ctx.quadraticCurveTo(34, -52, 4, -53); ctx.quadraticCurveTo(-30, -51, -35, -75);
+  ctx.moveTo(-34, -108); ctx.quadraticCurveTo(-31, -126, -8, -127);
+  ctx.quadraticCurveTo(21, -130, 33, -110); ctx.quadraticCurveTo(39, -96, 37, -78);
+  ctx.quadraticCurveTo(39, -62, 24, -54); ctx.quadraticCurveTo(0, -46, -23, -55);
+  ctx.quadraticCurveTo(-39, -65, -38, -82); ctx.quadraticCurveTo(-40, -99, -34, -108);
   ctx.closePath();
-  const face = ctx.createLinearGradient(-34, -88, 34, -83);
-  face.addColorStop(0, "#d9782e"); face.addColorStop(.42, "#ffa955"); face.addColorStop(1, "#dc7a2b");
+  const face = ctx.createLinearGradient(-40, -87, 40, -83);
+  face.addColorStop(0, "#e97c32"); face.addColorStop(.24, "#ffae5a");
+  face.addColorStop(.64, "#ff9d49"); face.addColorStop(1, "#db7130");
   ctx.fillStyle = face; ctx.fill(); ctx.stroke();
-  ctx.fillStyle = "#f8bc4f";
+
+  // Rounded cheek highlights give the face the fuller cartoon proportions.
+  ctx.fillStyle = "rgba(255,195,96,.28)";
   ctx.beginPath();
-  ctx.moveTo(-32, -110); ctx.quadraticCurveTo(-29, -128, -7, -132);
-  ctx.quadraticCurveTo(8, -139, 23, -130); ctx.quadraticCurveTo(38, -118, 39, -130);
-  ctx.quadraticCurveTo(45, -111, 28, -105); ctx.quadraticCurveTo(11, -101, -5, -111);
-  ctx.quadraticCurveTo(-19, -100, -32, -101); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = "#d98725"; ctx.lineWidth = 2.2;
-  for (const offset of [-5, 1, 7]) {
-    ctx.beginPath(); ctx.moveTo(-20 + offset, -119);
-    ctx.quadraticCurveTo(0 + offset, -133, 24 + offset, -114); ctx.stroke();
+  ctx.ellipse(-22, -72, 10, 9, -.35, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(24, -72, 9, 8, .35, 0, Math.PI * 2); ctx.fill();
+
+  // Big swept blond quiff with a curled tip and several clear comb lines.
+  ctx.strokeStyle = "#21170f"; ctx.lineWidth = 3.2;
+  const hair = ctx.createLinearGradient(-12, -145, 17, -103);
+  hair.addColorStop(0, "#ffe37a"); hair.addColorStop(.36, "#ffc64d");
+  hair.addColorStop(.76, "#f7a82e"); hair.addColorStop(1, "#d98220");
+  ctx.fillStyle = hair;
+  ctx.beginPath();
+  ctx.moveTo(-35, -106);
+  ctx.quadraticCurveTo(-33, -126, -13, -138);
+  ctx.quadraticCurveTo(6, -151, 24, -140);
+  ctx.quadraticCurveTo(34, -135, 38, -125);
+  ctx.quadraticCurveTo(44, -124, 40, -137);
+  ctx.quadraticCurveTo(53, -127, 43, -115);
+  ctx.quadraticCurveTo(35, -106, 19, -108);
+  ctx.quadraticCurveTo(0, -108, -12, -117);
+  ctx.quadraticCurveTo(-20, -105, -35, -101);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = "#ffe890"; ctx.lineWidth = 3.4;
+  ctx.beginPath(); ctx.moveTo(-24, -119); ctx.quadraticCurveTo(-7, -140, 13, -138);
+  ctx.quadraticCurveTo(25, -137, 32, -127); ctx.stroke();
+  ctx.strokeStyle = "#e99325"; ctx.lineWidth = 2.8;
+  ctx.beginPath(); ctx.moveTo(-17, -112); ctx.quadraticCurveTo(5, -128, 28, -117); ctx.stroke();
+  ctx.strokeStyle = "#ffd56a"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(-29, -108); ctx.quadraticCurveTo(-22, -119, -9, -121);
+  ctx.moveTo(-6, -115); ctx.quadraticCurveTo(12, -125, 31, -116); ctx.stroke();
+
+  // Furrowed brows angle down toward the centre over narrowed eyes.
+  ctx.fillStyle = "#c96826";
+  ctx.beginPath(); ctx.moveTo(-30, -102); ctx.quadraticCurveTo(-18, -103, -2, -96);
+  ctx.lineTo(-5, -101); ctx.quadraticCurveTo(-19, -109, -30, -102); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(30, -103); ctx.quadraticCurveTo(17, -104, 3, -96);
+  ctx.lineTo(6, -101); ctx.quadraticCurveTo(20, -110, 30, -103); ctx.fill();
+  ctx.strokeStyle = "#542815"; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(-30, -103); ctx.quadraticCurveTo(-18, -105, -2, -96);
+  ctx.moveTo(30, -104); ctx.quadraticCurveTo(17, -105, 3, -96); ctx.stroke();
+  ctx.strokeStyle = "rgba(113,49,23,.7)"; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(-3, -103); ctx.lineTo(-1, -98); ctx.moveTo(3, -103); ctx.lineTo(1, -98); ctx.stroke();
+
+  ctx.strokeStyle = "#211914"; ctx.lineWidth = 2.8;
+  for (const side of [-1, 1]) {
+    const outer = side * 29;
+    const inner = side * 3;
+    ctx.beginPath();
+    ctx.moveTo(outer, -89);
+    ctx.quadraticCurveTo(side * 20, -99, inner, -90);
+    ctx.quadraticCurveTo(side * 14, -77, outer, -82);
+    ctx.quadraticCurveTo(side * 34, -82, outer, -89);
+    ctx.closePath();
+    ctx.fillStyle = "#fffdf5"; ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(side * 15, -87, 5.2, 6.5, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "#171b20"; ctx.fill();
+    ctx.beginPath(); ctx.arc(side * 16, -90, 1.7, 0, Math.PI * 2);
+    ctx.fillStyle = "#fff"; ctx.fill();
   }
-  ctx.beginPath(); ctx.moveTo(-29, -103); ctx.quadraticCurveTo(-38, -90, -28, -78);
-  ctx.moveTo(29, -106); ctx.quadraticCurveTo(35, -94, 29, -81); ctx.stroke();
-  ctx.strokeStyle = "#3b2615"; ctx.lineWidth = 3.8;
-  ctx.beginPath(); ctx.moveTo(-28, -103); ctx.lineTo(-8, -97); ctx.lineTo(-2, -101);
-  ctx.moveTo(28, -103); ctx.lineTo(9, -97); ctx.lineTo(3, -101); ctx.stroke();
-  ctx.strokeStyle = "#211b18"; ctx.lineWidth = 2;
-  for (const x of [-16, 16]) {
-    ctx.beginPath(); ctx.ellipse(x, -88, 12, 8, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "#fffaf3"; ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.ellipse(x + 4, -87, 5, 6, 0, 0, Math.PI * 2);
-    ctx.fillStyle = "#20242a"; ctx.fill();
-    ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x + 5, -90, 1.5, 0, Math.PI * 2); ctx.fill();
-  }
-  ctx.fillStyle = "#e78335"; ctx.strokeStyle = "#8e431d"; ctx.lineWidth = 1.5;
-  ctx.beginPath(); ctx.moveTo(-3, -82); ctx.quadraticCurveTo(-8, -72, 0, -70);
-  ctx.quadraticCurveTo(9, -68, 11, -75); ctx.quadraticCurveTo(5, -79, -3, -82); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = "#4f2b1c"; ctx.lineWidth = 2.4;
-  ctx.beginPath(); ctx.moveTo(-10, -62); ctx.quadraticCurveTo(0, -66, 10, -62); ctx.stroke();
+
+  // Broad nose and a tight frown finish the stern expression.
+  ctx.strokeStyle = "#a84f23"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, -86); ctx.quadraticCurveTo(-3, -77, -7, -73);
+  ctx.quadraticCurveTo(-8, -68, 0, -68); ctx.quadraticCurveTo(9, -68, 8, -73);
+  ctx.quadraticCurveTo(4, -78, 2, -86); ctx.stroke();
+  ctx.fillStyle = "#d87234";
+  ctx.beginPath(); ctx.ellipse(-5, -71, 3, 1.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(5, -71, 3, 1.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#68301d"; ctx.lineWidth = 2.8;
+  ctx.beginPath(); ctx.moveTo(-14, -62); ctx.quadraticCurveTo(-4, -70, 0, -67);
+  ctx.quadraticCurveTo(6, -70, 15, -62); ctx.stroke();
+  ctx.strokeStyle = "rgba(255,211,143,.55)"; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(-8, -58); ctx.quadraticCurveTo(1, -55, 9, -58); ctx.stroke();
   ctx.restore();
 }
 
