@@ -1106,24 +1106,24 @@ main:has(> .football-portal[data-landing]) { display:grid; align-content:center;
   .portal-menu-footer { gap:5px 14px; }
 }
 @media(prefers-reduced-motion:reduce) { .portal-menu-tile { transition:none; } .portal-menu-tile:hover { transform:none; } }
-.football-brand-mark { position:relative; flex:none; padding:0; border-radius:50%; background:transparent; transition:box-shadow .2s ease,transform .2s ease; }
-.football-brand-mark .brand-ball { display:block; width:min(26px,100%); height:auto; transform-origin:center; }
+.site-brand .football-brand-mark { position:relative; flex:none; width:54px; height:26px; padding:0; border-radius:6px; background:transparent; transition:box-shadow .2s ease,transform .2s ease; }
+.football-brand-mark .brand-emblem { display:block; width:100%; height:100%; object-fit:contain; transform-origin:center; }
 .site-brand:focus-visible .football-brand-mark { box-shadow:0 0 0 5px #21704b1c,0 5px 14px #21704b30; transform:translateY(-1px) scale(1.06); }
-.site-brand:focus-visible .football-brand-mark .brand-ball { animation:brand-ball-bounce .95s ease-in-out infinite; }
+.site-brand:focus-visible .football-brand-mark .brand-emblem { animation:brand-emblem-bounce .95s ease-in-out infinite; }
 @media(hover:hover) {
   .football-brand-mark:hover { box-shadow:0 0 0 5px #21704b1c,0 5px 14px #21704b30; transform:translateY(-1px) scale(1.06); }
-  .football-brand-mark:hover .brand-ball { animation:brand-ball-bounce .95s ease-in-out infinite; }
+  .football-brand-mark:hover .brand-emblem { animation:brand-emblem-bounce .95s ease-in-out infinite; }
 }
-@keyframes brand-ball-bounce {
-  0%,100% { transform:translateY(0) rotate(-10deg); }
-  32% { transform:translateY(-3px) rotate(12deg) scale(1.06); }
-  62% { transform:translateY(1px) rotate(30deg); }
-  82% { transform:translateY(-1px) rotate(5deg); }
+@keyframes brand-emblem-bounce {
+  0%,100% { transform:translateY(0) rotate(-2deg); }
+  32% { transform:translateY(-3px) rotate(3deg) scale(1.04); }
+  62% { transform:translateY(1px) rotate(-3deg); }
+  82% { transform:translateY(-1px) rotate(1deg); }
 }
 @media(prefers-reduced-motion:reduce) {
   .football-brand-mark { transition:background-color .2s ease,box-shadow .2s ease; }
   .football-brand-mark:hover,.site-brand:focus-visible .football-brand-mark { transform:none; }
-  .football-brand-mark:hover .brand-ball,.site-brand:focus-visible .football-brand-mark .brand-ball { animation:none; transform:none; }
+  .football-brand-mark:hover .brand-emblem,.site-brand:focus-visible .football-brand-mark .brand-emblem { animation:none; transform:none; }
 }
 @media(max-width:900px) { .play-disclosure { flex-wrap:wrap; } .play-disclosure nav { margin-left:57px; } }
 @media(max-width:600px) { .play-disclosure { padding:14px; gap:10px; } .play-disclosure p { max-width:245px; line-height:1.7; } .play-disclosure nav { margin-left:0; gap:10px 16px; font-size:12px; } .wallet-dialog { padding:20px; } .wallet-option-name { font-size:14px; } }
