@@ -15,7 +15,7 @@ services:
       - key: MATCH_DB_PREPROVISIONED
         value: "true"
       - key: ALLOWED_ORIGINS
-        value: https://criptolaunch.vercel.app
+        value: https://criptolaunch.vercel.app,https://footballheads.fun
       - key: POSTGRES_URL_NON_POOLING
         sync: false
       - key: SOLANA_CLUSTER

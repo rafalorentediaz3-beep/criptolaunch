@@ -16,7 +16,7 @@ services:
       - key: NODE_VERSION
         value: "24.19.0"
       - key: ALLOWED_ORIGINS
-        value: https://criptolaunch.vercel.app
+        value: https://criptolaunch.vercel.app,https://footballheads.fun
       - key: SOLANA_CLUSTER
         value: mainnet-beta
       - key: SOLANA_ESCROW_PROGRAM_ID
