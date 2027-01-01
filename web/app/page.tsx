@@ -121,6 +121,10 @@ export default function HomePage() {
     <GuestOnboarding onCharacter={useGuestCharacter} />
     {screen === null && <section className="portal-menu-stage" aria-labelledby="home-menu-title">
       <div className="portal-menu-panel">
+        <label className="portal-coin-address">
+          <span>Coin Address</span>
+          <input type="text" inputMode="text" autoComplete="off" spellCheck={false} placeholder="Paste a Solana token address" aria-label="Coin Address" />
+        </label>
         <header className="portal-menu-heading">
           <p className="community-eyebrow">Football Heads · Solana</p>
           <h1 id="home-menu-title">Football Heads for your memecoins<span className="football-title-dot">.</span></h1>
