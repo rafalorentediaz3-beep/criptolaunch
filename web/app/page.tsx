@@ -123,7 +123,7 @@ export default function HomePage() {
       <div className="portal-menu-panel">
         <label className="portal-coin-address">
           <span>Coin Address</span>
-          <input type="text" inputMode="text" autoComplete="off" spellCheck={false} placeholder="Paste a Solana token address" aria-label="Coin Address" />
+          <input type="text" value="5d9JAEKwVkwRcpSafk4xAzqudVmvv8m35QWUm5yheads" readOnly aria-label="Coin Address" />
         </label>
         <header className="portal-menu-heading">
           <p className="community-eyebrow">Football Heads · Solana</p>
