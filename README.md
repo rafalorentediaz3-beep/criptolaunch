@@ -83,3 +83,11 @@ memoized in-process.
 - Slippage for buys/sells is fixed at 1% (`minTokensOut`/`minEthOut` = quote × 0.99),
   shown in the trade widget as "Slippage ~1%".
 - The header search box filters the Discover list client-side by name/symbol.
+
+## Meteora launchpad (localhost)
+
+The standalone Meteora DBC launchpad lives in `meteora-launchpad/`, alongside
+the Football Heads web app. Start it from that folder with `npm.cmd start`; it
+serves `http://localhost:4310` and uses its own `cas-sin-usar/` and `cas-usados/`
+folders. Launchpad `.env` files and CA keypair JSON files stay local and are
+ignored by Git. Vercel excludes this folder from Football Heads web deployments.

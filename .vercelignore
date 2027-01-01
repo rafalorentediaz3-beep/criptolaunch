@@ -2,6 +2,7 @@
 .vercel
 node_modules
 **/node_modules
+meteora-launchpad
 **/.npm-cache
 **/.install-tmp
 **/.devnet

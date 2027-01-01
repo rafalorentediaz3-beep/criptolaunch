@@ -1,0 +1,1 @@
+{"name":"meteora-launchpad-local","private":true,"type":"module","scripts":{"start":"node --env-file-if-exists=.env server.mjs","custom-ca:generate":"node scripts/generate-custom-ca.mjs"},"dependencies":{"@meteora-ag/dynamic-bonding-curve-sdk":"2.0.0","@solana/web3.js":"1.98.4","express":"5.2.1"}}

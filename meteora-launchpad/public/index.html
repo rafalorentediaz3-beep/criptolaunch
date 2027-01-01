@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Curve Studio · Meteora Launchpad</title>
+  <link rel="stylesheet" href="/style.css?v=wallet-header-1">
+  <script defer src="/solana-web3.js"></script>
+  <script defer src="/app.js?v=wallet-header-1"></script>
+</head>
+<body>
+  <header>
+    <a href="/">Curve Studio</a>
+    <div class="header-actions">
+      <span class="header-network">Solana &#183; Mainnet</span>
+      <div class="header-wallet">
+        <button id="profile-open" class="header-wallet-button" type="button" aria-controls="profile-dialog">
+          <span id="header-wallet-icon" aria-hidden="true" hidden>&#128100;</span>
+          <span id="header-wallet-label">Connect Wallet</span>
+        </button>
+        <p id="header-wallet-status" class="header-wallet-status" role="status" hidden></p>
+      </div>
+    </div>
+  </header>
+  <main>
+    <h1>Launch a token</h1>
+    <p class="intro">Create a token and its Meteora bonding curve in one transaction.</p>
+    <div class="layout">
+      <form id="launch">
+        <h2>Token details</h2>
+        <div class="row"><label>Name<input name="name" required maxlength="32" placeholder="Token name"></label><label>Ticker<input name="symbol" required maxlength="10" pattern="[A-Za-z0-9]{1,10}" placeholder="SYMBOL"></label></div>
+        <label>Description<textarea name="description" rows="3" maxlength="500" placeholder="What is this token about?"></textarea></label>
+        <div class="row social"><label>Website<input name="website" type="url" placeholder="https://"></label><label>X<input name="x" type="url" placeholder="https://x.com/…"></label><label>Telegram<input name="telegram" type="url" placeholder="https://t.me/…"></label></div>
+        <label class="upload">Token image<input id="image" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPEG or WebP up to 2 MB. Drop an image here or browse.</small></label>
+        <details id="metadata"><summary>Use existing metadata instead</summary><label>Public metadata JSON URL<input name="uri" placeholder="https://… or ipfs://…"></label></details>
+        <div class="config"><h2>Meteora configuration</h2><code id="key"></code><p id="config-status" role="status">Reading configuration…</p><button id="refresh" type="button" class="quiet">Refresh configuration</button></div>
+        <button id="prepare" type="submit" class="primary" disabled>Review transaction</button>
+      </form>
+      <aside>
+        <h2>Live preview</h2>
+        <div class="preview"><div class="avatar"><img id="preview-image" alt="" hidden><span>◈</span></div><div><h3 id="preview-name">Untitled token</h3><span id="preview-symbol">TICKER</span></div></div>
+        <p id="preview-description" class="description">Your description will appear here.</p>
+        <dl><div><dt>Pair</dt><dd id="pair">—</dd></div><div><dt>Pool creation fee</dt><dd id="pool-fee">—</dd></div></dl>
+        <p class="muted">Network fees and account rent are additional.</p>
+        <button id="connect" type="button">Connect Wallet</button>
+        <p class="muted">The connected Dev Wallet pays to launch the token and is recorded as the pool creator.</p>
+        <p id="status" role="status"></p>
+        <div id="result" hidden><label>Mint address<code id="mint"></code></label><a id="explorer" target="_blank" rel="noopener noreferrer">View transaction ↗</a></div>
+      </aside>
+    </div>
+    <section class="fees">
+      <h2>Meteora trading fees</h2>
+      <p class="muted">Check and claim your share from pools using this DBC configuration.</p>
+      <form id="fee-search">
+        <label>DBC pool address (optional)<input id="fee-pool" placeholder="Leave blank to find your pools"></label>
+        <button id="fee-refresh" type="submit">Find claimable fees</button>
+      </form>
+      <p id="fee-status" role="status"></p>
+      <div id="fee-list"></div>
+      <a id="fee-explorer" target="_blank" rel="noopener noreferrer" hidden>View claim transaction ↗</a>
+    </section>
+  </main>
+  <dialog id="profile-dialog" class="profile-dialog" aria-labelledby="profile-title">
+    <div class="profile-heading"><div><h2 id="profile-title">Wallet profile</h2><p class="muted">Your Meteora tokens and claimable fees</p></div><button id="profile-close" type="button" aria-label="Close profile">Close</button></div>
+    <div class="profile-wallet"><span>Connected wallet</span><code id="profile-wallet-address">Connect Phantom to view your profile</code><button id="profile-connect" type="button">Connect Wallet</button><button id="profile-disconnect" class="quiet" type="button" hidden>Disconnect wallet</button></div>
+    <p id="profile-status" role="status">Connect your wallet to load your tokens.</p>
+    <div id="profile-token-list" class="profile-token-list"></div>
+  </dialog>  <dialog id="review"><h2>Review on Solana Mainnet</h2><p id="review-text"></p><code id="review-mint"></code><a id="review-metadata" target="_blank" rel="noopener noreferrer">Open public metadata ↗</a><div class="actions"><button id="cancel" type="button">Cancel</button><button id="send" class="primary" type="button">Sign in Phantom</button></div></dialog>
+</body>
+</html>
